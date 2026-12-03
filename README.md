@@ -111,6 +111,10 @@ When activated, the camera positions at eye height (2.3 units) slightly behind t
 - **Top bar → Tracker** - Toggle HUD visibility
 - **Top bar → Exit** - Return to intro screen
 
+## License
+
+[MIT](LICENSE)
+
 ---
 
 © 2026 Petri Sandholm
