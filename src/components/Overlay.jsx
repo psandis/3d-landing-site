@@ -1,83 +1,33 @@
 import { useState } from 'react'
 import TrackerHUD from './TrackerHUD'
+import Dock from './Dock'
+import { Welcome, Flight } from './Welcome'
 import { useCharacter } from './CharacterContext'
-import formation from '../data/formation.json'
+import { isSmallDevice } from './quality'
+import dock from '../data/dock.json'
 import './Overlay.css'
 
 export default function Overlay() {
-  const [exploring, setExploring] = useState(false)
-  const [trackerOpen, setTrackerOpen] = useState(true)
-  const { command, lineUp, carryOn } = useCharacter()
-  const lined = command === 'line'
+  // On a small screen the panel would cover the world, so it starts closed there.
+  const [trackerOpen, setTrackerOpen] = useState(!isSmallDevice)
+  const { stage } = useCharacter()
+
+  if (stage === 'welcome') return <Welcome />
+  if (stage === 'flight') return <Flight />
 
   return (
     <>
-      {/* Intro screen */}
-      <div className={`intro ${exploring ? 'intro-hidden' : ''}`}>
-        <div className="intro-content">
-          <div className="intro-badge">3D EXPERIENCE</div>
-          <h1 className="intro-title">
-            The
-            <span className="intro-accent"> Landscape</span>
-          </h1>
-          <p className="intro-subtitle">
-            A living world. Five explorers. One terrain.
-            <br />Watch them navigate, or track their journey.
-          </p>
-          <button
-            className="intro-enter"
-            onClick={() => setExploring(true)}
-          >
-            <span className="enter-icon">&#9655;</span>
-            Enter World
-          </button>
-        </div>
-        <div className="intro-footer">
-          <p>&copy; 2026 Petri Sandholm. All rights reserved.</p>
-        </div>
-      </div>
+      <header className="topbar">
+        <span className="topbar-logo">{dock.logo}</span>
+        <span className="topbar-status">
+          <span className="topbar-dot live" />
+          <span className="topbar-live">{dock.live}</span>
+        </span>
+      </header>
 
-      {/* Exploring mode */}
-      {exploring && (
-        <>
-          {/* Top bar */}
-          <div className="topbar">
-            <span className="topbar-logo">LANDSCAPE</span>
-            <div className="topbar-center">
-              <span className="topbar-dot live" />
-              <span className="topbar-live">LIVE</span>
-            </div>
-            <div className="topbar-right">
-              <button
-                className={`topbar-btn ${lined ? 'active' : ''}`}
-                onClick={lined ? carryOn : lineUp}
-              >
-                {lined ? formation.words.resume : formation.words.lineUp}
-              </button>
-              <button
-                className={`topbar-btn ${trackerOpen ? 'active' : ''}`}
-                onClick={() => setTrackerOpen(!trackerOpen)}
-              >
-                &#9678; Tracker
-              </button>
-              <button
-                className="topbar-btn"
-                onClick={() => setExploring(false)}
-              >
-                Exit
-              </button>
-            </div>
-          </div>
+      {trackerOpen && <TrackerHUD onClose={() => setTrackerOpen(false)} />}
 
-          {/* Tracker HUD */}
-          {trackerOpen && <TrackerHUD onClose={() => setTrackerOpen(false)} />}
-
-          {/* Bottom copyright */}
-          <div className="bottombar">
-            <p>&copy; 2026 Petri Sandholm &middot; 3D Landscape Experience</p>
-          </div>
-        </>
-      )}
+      <Dock trackerOpen={trackerOpen} onTracker={() => setTrackerOpen(!trackerOpen)} />
     </>
   )
 }

@@ -10,8 +10,12 @@ import Water from './Water'
 import Pond from './Pond'
 import SkyDome from './SkyDome'
 import People from './People'
+import Animals from './Animals'
+import Camp from './Camp'
+import Soundscape from './Soundscape'
 import FollowCamera from './FollowCamera'
 import CommandCamera from './CommandCamera'
+import IntroCamera from './IntroCamera'
 import { quality } from './quality'
 import light from '../data/light.json'
 
@@ -20,7 +24,7 @@ const sunPosition = new THREE.Vector3(...light.sunDirection).normalize().multipl
 
 function SceneContent() {
   const orbitRef = useRef()
-  const { povMode, selected } = useCharacter()
+  const { povMode, selected, stage } = useCharacter()
 
   return (
     <>
@@ -58,10 +62,14 @@ function SceneContent() {
 
       {/* Characters */}
       <People />
+      <Animals />
+      <Camp />
+      <Soundscape />
 
       {/* POV Camera */}
       <FollowCamera enabled={povMode && !!selected} orbitControlsRef={orbitRef} />
       <CommandCamera orbitControlsRef={orbitRef} />
+      <IntroCamera orbitControlsRef={orbitRef} />
 
       {/* Controls */}
       <OrbitControls
@@ -73,7 +81,7 @@ function SceneContent() {
         minPolarAngle={0.2}
         maxPolarAngle={Math.PI / 2.1}
         autoRotate={false}
-        enabled={!povMode}
+        enabled={!povMode && stage === 'explore'}
       />
 
       {/* Fog */}

@@ -17,9 +17,8 @@ export function lineSlots(formation) {
   )
 }
 
-// How far the camera must stand for the whole line to fit on a screen of this shape.
-export function cameraDistance(formation, fovDegrees, aspect) {
-  const halfWidth = ((formation.order.length - 1) / 2) * formation.spacing + formation.camera.margin
-  const needed = halfWidth / (Math.tan((fovDegrees * Math.PI) / 360) * aspect)
-  return Math.max(formation.camera.distance, needed)
+// How far the camera must stand for a whole place to fit on a screen of this shape.
+export function cameraDistance(settings, fovDegrees, aspect) {
+  const needed = settings.camera.halfWidth / (Math.tan((fovDegrees * Math.PI) / 360) * aspect)
+  return Math.max(settings.camera.distance, needed)
 }

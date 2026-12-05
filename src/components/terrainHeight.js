@@ -1,6 +1,8 @@
 // The one source of ground height: the mesh, the plants and the characters all use it.
 import landscape from '../data/landscape.json'
+import camp from '../data/camp.json'
 import { layeredNoise, smoothstep } from './noise'
+import { campDistance } from './campLayout'
 
 const { waves, roughness, hills, lake } = landscape
 
@@ -18,7 +20,7 @@ export function lakeDistance(x, z) {
   return Math.hypot(x - lake.x, z - lake.z)
 }
 
-export function getTerrainHeight(x, z) {
+function withLake(x, z) {
   const height = openGround(x, z)
   const distance = lakeDistance(x, z)
   if (distance > lake.radius * 1.7) return height
@@ -28,6 +30,14 @@ export function getTerrainHeight(x, z) {
   const banked = height + (lake.level + lake.bank - height) * level
   const dug = smoothstep(lake.radius * 1.15, lake.radius * 0.55, distance)
   return banked + (lake.level - lake.depth - banked) * dug
+}
+
+export function getTerrainHeight(x, z) {
+  const height = withLake(x, z)
+  // The camp stands on a level patch, low enough to meet the shore gently. The water's own bed is left alone.
+  const dry = smoothstep(lake.radius, lake.radius * 1.15, lakeDistance(x, z))
+  const flat = smoothstep(camp.level.outer, camp.level.inner, campDistance(x, z)) * dry
+  return height + (camp.level.height - height) * flat
 }
 
 export function isInWater(x, z) {

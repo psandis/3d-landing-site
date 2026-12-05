@@ -3,6 +3,7 @@ import { useGLTF } from '@react-three/drei'
 import * as THREE from 'three'
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js'
 import cast from '../data/cast.json'
+import { createSitter } from './sitPose'
 
 export const modelUrl = (id) => `${import.meta.env.BASE_URL}${cast.folder}/${id}.glb`
 
@@ -40,6 +41,7 @@ export function useCharacterModel(character) {
     const restartGreeting = () => {
       actions.greet.time = 0
     }
-    return { scene, mixer, actions, restartGreeting, greetLength: actions.greet.getClip().duration }
+    const sitter = createSitter(scene)
+    return { scene, mixer, actions, sitter, restartGreeting, greetLength: actions.greet?.getClip().duration ?? 0 }
   }, [gltf, character])
 }

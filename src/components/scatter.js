@@ -2,6 +2,8 @@
 import landscape from '../data/landscape.json'
 import { seededRandom, valueNoise } from './noise'
 import { getTerrainHeight, isInWater } from './terrainHeight'
+import { campDistance } from './campLayout'
+import camp from '../data/camp.json'
 import { explorerPath, hikerPath, joggerPath, wandererPath, scoutPath } from './paths'
 
 export const trails = [explorerPath, hikerPath, joggerPath, wandererPath, scoutPath]
@@ -31,7 +33,7 @@ export function scatter({ count, radius, from = 0, seed, clearOfTrails = 0 }) {
     const distance = Math.sqrt(from * from + rand() * (radius * radius - from * from))
     const x = Math.cos(angle) * distance
     const z = Math.sin(angle) * distance
-    if (isInWater(x, z)) continue
+    if (isInWater(x, z) || campDistance(x, z) < camp.level.bare) continue
     if (clearOfTrails && trailDistance(x, z) < clearOfTrails) continue
     spots.push({ x, z, y: getTerrainHeight(x, z), turn: rand() * Math.PI * 2, size: rand(), pick: rand() })
   }

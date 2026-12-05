@@ -1,0 +1,13 @@
+{
+  "logo": "LANDSCAPE",
+  "live": "LIVE",
+  "buttons": {
+    "line": { "label": "Line up", "icon": "M4 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm8 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm8 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM2 20v-9h4v9H2Zm8 0v-9h4v9h-4Zm8 0v-9h4v9h-4Z" },
+    "camp": { "label": "Camp", "icon": "M12 3 2 20h7l3-5 3 5h7L12 3Z" },
+    "resume": { "label": "Carry on", "icon": "M7 4v16l13-8L7 4Z" },
+    "tracker": { "label": "Tracker", "icon": "M12 2a8 8 0 0 0-8 8c0 6 8 12 8 12s8-6 8-12a8 8 0 0 0-8-8Zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z" },
+    "soundOn": { "label": "Sound on", "icon": "M3 9v6h4l6 5V4L7 9H3Zm13-1v8a4.5 4.5 0 0 0 0-8Zm0-5v2.2a7 7 0 0 1 0 13.6V21a9 9 0 0 0 0-18Z" },
+    "soundOff": { "label": "Sound off", "icon": "M3 9v6h4l6 5V4L7 9H3Zm13.4 0L15 10.4l1.6 1.6-1.6 1.6 1.4 1.4 1.6-1.6 1.6 1.6 1.4-1.4-1.6-1.6 1.6-1.6L19.6 9 18 10.6 16.4 9Z" },
+    "exit": { "label": "Exit", "icon": "M5 3h10v4h-2V5H7v14h6v-2h2v4H5V3Zm11 5 5 4-5 4v-3H10v-2h6V8Z" }
+  }
+}

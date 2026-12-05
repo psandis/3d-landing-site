@@ -1,0 +1,92 @@
+.dock {
+  position: fixed;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 40;
+  display: flex;
+  gap: 10px;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  background: rgba(10, 14, 22, 0.72);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+  font-family: 'Inter', sans-serif;
+  animation: dock-in 0.5s ease-out both;
+}
+
+.dock-group {
+  display: flex;
+  gap: 4px;
+}
+
+.dock-group + .dock-group {
+  padding-left: 10px;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.dock-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-width: 70px;
+  padding: 9px 8px 7px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.dock-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.dock-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.dock-btn.active {
+  background: rgba(126, 232, 168, 0.16);
+  border-color: rgba(126, 232, 168, 0.4);
+  color: #8ff0b5;
+}
+
+@keyframes dock-in {
+  from { opacity: 0; transform: translate(-50%, 20px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@media (max-width: 600px) {
+  .dock {
+    gap: 4px;
+    padding: 6px;
+    max-width: calc(100vw - 12px);
+  }
+
+  .dock-group {
+    gap: 1px;
+  }
+
+  .dock-group + .dock-group {
+    padding-left: 4px;
+  }
+
+  .dock-btn {
+    min-width: 0;
+    width: 62px;
+    padding: 8px 2px 6px;
+    font-size: 10px;
+  }
+}

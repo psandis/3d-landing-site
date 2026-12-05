@@ -1,0 +1,11 @@
+{
+  "master": 0.7,
+  "wind": 0.015,
+  "water": { "strength": 0.09, "reach": 45, "swell": 120 },
+  "fire": { "strength": 0.22, "reach": 30, "hiss": 0.003 },
+  "voices": ["Samantha", "Daniel", "Karen", "Moira", "Rishi", "Tessa", "Microsoft David", "Microsoft Zira", "Microsoft Mark", "Microsoft Hazel", "Microsoft George"],
+  "birds": { "strength": 0.06, "min": 1.5, "max": 6, "notes": [2100, 2600, 3100, 3600] },
+  "bark": 0.12,
+  "speech": 0.9,
+  "words": { "on": "Sound on", "off": "Sound off" }
+}

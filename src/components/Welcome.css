@@ -1,0 +1,215 @@
+.welcome {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, rgba(6, 14, 24, 0.55) 0%, rgba(6, 14, 24, 0.2) 55%, rgba(6, 14, 24, 0.55) 100%);
+  font-family: 'Inter', sans-serif;
+}
+
+.welcome-content {
+  text-align: center;
+  padding: 2rem;
+  max-width: 640px;
+}
+
+.welcome-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  margin-bottom: 1.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 20px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  animation: rise 0.9s ease-out both;
+}
+
+.welcome-title {
+  color: #fff;
+  font-size: clamp(3rem, 9vw, 6.2rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-shadow: 0 6px 40px rgba(0, 0, 0, 0.55);
+  margin-bottom: 1rem;
+  animation: rise 0.9s 0.12s ease-out both;
+}
+
+.welcome-title span {
+  background: linear-gradient(135deg, #8fd3ff, #7ee8a8 55%, #ffd27a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.4));
+}
+
+.welcome-subtitle {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: clamp(0.95rem, 2vw, 1.15rem);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+  margin-bottom: 2.4rem;
+  animation: rise 0.9s 0.24s ease-out both;
+}
+
+.welcome-enter,
+.flight-skip {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 100px;
+  color: #fff;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: background 0.25s, transform 0.25s;
+}
+
+.welcome-enter {
+  padding: 15px 40px;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  animation: rise 0.6s ease-out both;
+}
+
+.welcome-enter:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.welcome-loading {
+  width: min(280px, 70vw);
+  margin: 0 auto;
+}
+
+.welcome-track {
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+}
+
+.welcome-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #7ee8a8, #ffd27a);
+  transition: width 0.3s;
+}
+
+.welcome-loading p {
+  margin-top: 12px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+
+.welcome-footer {
+  position: absolute;
+  bottom: 1.2rem;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 12px;
+}
+
+.flight {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Breaking out of the clouds */
+.flight-veil {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, #ffffff, #d5e8f7);
+  animation: clear-away 1.8s ease-out both;
+}
+
+.flight-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 7vh;
+  background: #05080d;
+}
+
+.flight-bar-top {
+  top: 0;
+  animation: from-top 0.8s ease-out both;
+}
+
+.flight-bar-bottom {
+  bottom: 0;
+  animation: from-bottom 0.8s ease-out both;
+}
+
+.flight-caption {
+  position: absolute;
+  left: 6vw;
+  bottom: 15vh;
+  opacity: 0;
+  color: #fff;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.65);
+  animation-name: caption;
+  animation-timing-function: ease;
+  animation-fill-mode: both;
+}
+
+.flight-caption h2 {
+  font-size: clamp(1.8rem, 5vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.flight-caption p {
+  margin-top: 6px;
+  font-size: clamp(0.9rem, 2vw, 1.2rem);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.flight-skip {
+  position: absolute;
+  right: 24px;
+  bottom: calc(7vh + 18px);
+  padding: 9px 20px;
+  background: rgba(5, 8, 13, 0.35);
+  font-size: 12px;
+  pointer-events: auto;
+}
+
+.flight-skip:hover {
+  background: rgba(5, 8, 13, 0.6);
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes clear-away {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes from-top {
+  from { transform: translateY(-100%); }
+  to { transform: none; }
+}
+
+@keyframes from-bottom {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+
+@keyframes caption {
+  0% { opacity: 0; transform: translateX(-24px); }
+  18% { opacity: 1; transform: none; }
+  82% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateX(14px); }
+}

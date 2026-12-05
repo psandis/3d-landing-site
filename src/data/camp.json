@@ -1,0 +1,17 @@
+{
+  "center": { "x": 5.4, "z": -13.4 },
+  "headingDegrees": 33,
+  "radius": 2.3,
+  "dogSpot": { "angle": 112, "distance": 3.7 },
+  "seats": { "wanderer": 270, "hiker": 225, "explorer": 180, "jogger": 135, "scout": 90 },
+  "hurry": 1.8,
+  "arriveDistance": 0.15,
+  "approachDistance": 3,
+  "approachAvoidance": 0.15,
+  "level": { "height": -0.15, "inner": 6.8, "outer": 11, "bare": 3.6 },
+  "fire": { "radius": 0.75, "light": "#ff9b45", "lightStrength": 14, "flames": 7, "smoke": 14 },
+  "seat": { "hipHeight": 0.55, "logRadius": 0.23, "behind": 0.1, "length": 1.15, "settle": 1.6 },
+  "tent": { "angle": 234, "distance": 5, "radius": 1.35, "color": "#c9692f" },
+  "camera": { "distance": 10, "height": 4.6, "lookHeight": 0.9, "halfWidth": 3.8, "seconds": 2.5 },
+  "words": { "go": "Camp" }
+}

@@ -1,0 +1,22 @@
+{
+  "dog": {
+    "id": "dog",
+    "source": "downloads/animals/dog-shiba.glb",
+    "leader": "jogger",
+    "height": 1.15,
+    "modelHeight": 3.086,
+    "stride": { "walk": 1.04, "run": 3.04 },
+    "clips": { "idle": "Idle", "walk": "Walk", "run": "Gallop", "rest": "Idle_2_HeadLow" },
+    "follow": { "behind": 1.7, "beside": 0.7, "stopAt": 0.45, "eagerness": 1.7, "maxSpeed": 5.8 },
+    "bark": { "min": 14, "max": 34 }
+  },
+  "rabbits": {
+    "count": 6,
+    "range": 30,
+    "fear": 4,
+    "hop": { "length": 0.8, "flight": 2.1, "seconds": 0.34, "height": 0.32 },
+    "rest": { "min": 0.5, "max": 4 },
+    "colors": ["#9a8570", "#b9a58c", "#7c6c5e", "#d8d0c2"],
+    "seed": 91
+  }
+}

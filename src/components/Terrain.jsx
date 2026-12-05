@@ -3,6 +3,8 @@ import * as THREE from 'three'
 import landscape from '../data/landscape.json'
 import { getTerrainHeight, lakeDistance } from './terrainHeight'
 import { trailDistance } from './scatter'
+import { campDistance } from './campLayout'
+import camp from '../data/camp.json'
 import { layeredNoise, valueNoise, smoothstep } from './noise'
 
 const { size, segments, lake, trail, ground } = landscape
@@ -43,6 +45,9 @@ function paint(geometry) {
       color.lerp(palette.sand, 1 - smoothstep(lake.level + 0.1, lake.level + 0.55, y))
       color.lerp(palette.lakeBed, smoothstep(lake.level, lake.level - 0.8, y))
     }
+
+    // Trodden earth around the fire.
+    color.lerp(palette.soil, 1 - smoothstep(camp.level.bare * 0.45, camp.level.bare, campDistance(x, z) + valueNoise(x, z) * 0.8))
 
     color.multiplyScalar(0.9 + valueNoise(x * 1.7, z * 1.7) * 0.2)
     color.toArray(colors, i * 3)

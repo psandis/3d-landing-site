@@ -7,6 +7,6 @@
   "arriveDistance": 0.15,
   "approachDistance": 3,
   "approachAvoidance": 0.15,
-  "camera": { "distance": 12, "height": 4.5, "lookHeight": 1.4, "margin": 1.2, "seconds": 2.5 },
+  "camera": { "distance": 12, "height": 4.5, "lookHeight": 1.4, "halfWidth": 4.8, "seconds": 2.5 },
   "words": { "lineUp": "Line up", "resume": "Carry on" }
 }

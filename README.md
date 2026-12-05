@@ -13,13 +13,17 @@ An interactive 3D landscape built with React and Three.js. Five animated charact
 - **A Living Pond** - Moving waves and spreading rings, water lilies that ride the surface, cattails along the shore and three swimming ducks
 - **Lighter on Phones** - Small screens get less grass and smaller shadow maps
 - **Five Characters** - Rigged 3D people with their own looks, pace and routes, blending between standing, walking and running so that the feet match the ground
-- **Gestures** - On reaching the line they wave or clap, and again when clicked
+- **Gestures and Talk** - They wave or clap and speak in bubbles when they arrive, meet on the way or are clicked
+- **Camp by the Lake** - One button calls everyone to a tent and campfire, where they sit on logs and chat
+- **A Dog and Rabbits** - A dog runs at the jogger's heel and rests beside the camp; rabbits hop about and bolt when anyone comes close
+- **Sound** - Birds, lapping water, a crackling fire, barking and spoken lines, all made in the browser and off until switched on
 - **Line-up Command** - One button calls all five to a clearing, where they stand side by side facing the camera until told to carry on
 - **GPS Tracker HUD** - Draggable panel showing character bios, live GPS coordinates (LAT/LNG/ALT), raw world coordinates (X/Y/Z), animated heartbeat pulse, and live tracking status
 - **POV Camera Mode** - First-person view through any character's eyes with smooth following and look-ahead direction
 - **Tree & Character Avoidance** - Steering behavior with exponential force falloff, hard collision prevention, and stuck detection with automatic waypoint skipping
 - **Atmospheric Sky** - A sky with a sun and drifting clouds, drawn by its own shader, with haze that matches the horizon
-- **Intro Screen** - Clean entry experience with "Enter World" button that transitions into exploration mode
+- **Cinematic Opening** - The world turns behind the title while it loads; entering breaks out of the clouds into a flight over the forest, lake and camp, which can be skipped
+- **Dock** - All commands in one bar at the bottom, on desktop and phone alike
 
 ## Characters
 
@@ -63,8 +67,12 @@ src/
     ├── scatter.js             # Where things grow, and trail distance
     ├── noise.js               # Repeatable random numbers and noise
     ├── quality.js             # Detail level for the device
-    ├── Overlay.jsx            # Intro screen, top bar, bottom bar
-    ├── Overlay.css            # Overlay styles
+    ├── Overlay.jsx            # Chooses welcome, flight or exploring view
+    ├── Overlay.css            # Top line styles
+    ├── Welcome.jsx            # Welcome screen, loading bar and flight titles
+    ├── Dock.jsx               # Command bar at the bottom
+    ├── IntroCamera.jsx        # Camera before the visitor takes over
+    ├── flight.js              # Welcome circle and opening flight path
     ├── TrackerHUD.jsx         # Draggable GPS tracker panel
     ├── TrackerHUD.css         # Tracker styles
     ├── CharacterContext.jsx   # Shared state (selection, positions, POV)
@@ -73,9 +81,22 @@ src/
     ├── useCharacterModel.js   # Loads a model and prepares its animations
     ├── gait.js                # Blend of standing, walking and running
     ├── FollowCamera.jsx       # First-person POV camera
-    ├── CommandCamera.jsx      # Turns the view toward the line-up
-    ├── walker.js              # Acceleration, turning and line-up steps
+    ├── CommandCamera.jsx      # Turns the view toward the place called to
+    ├── walker.js              # Acceleration, turning and arriving
+    ├── places.js              # The line and the camp as places to go to
     ├── formation.js           # Places in the line and camera distance
+    ├── Camp.jsx               # Fire, smoke, logs and tent
+    ├── campLayout.js          # Where the camp's things and seats are
+    ├── campShapes.js          # Their geometry
+    ├── sitPose.js             # Bends a character into a sitting pose
+    ├── Animals.jsx            # The dog and the rabbits
+    ├── Dog.jsx, heel.js       # The dog and how it follows
+    ├── Rabbits.jsx, hopping.js # The rabbits and how they hop
+    ├── encounters.js          # Who stops to talk with whom
+    ├── talk.js                # What is being said
+    ├── SpeechBubble.jsx       # The bubble above a speaker
+    ├── audio.js, voices.js    # Synthesised sound and voice choice
+    ├── Soundscape.jsx         # Volume by distance from water and fire
     ├── navigation.js          # Pathfinding, avoidance, collision logic
     ├── paths.js               # Predefined waypoint paths per character
     ├── terrainHeight.js       # Shared terrain height function
@@ -83,13 +104,21 @@ src/
 src/data/
 ├── formation.json             # Line-up place, spacing, camera and button texts
 ├── cast.json                  # Models, pace, size, colours and animations
+├── animals.json               # Dog model and following, rabbit behaviour
+├── camp.json                  # Camp place, seats, fire, tent and camera
+├── speech.json                # Everything that is said, and by which voice
+├── audio.json                 # Volumes and accepted voices
+├── intro.json                 # Welcome texts, flight path and titles
+├── dock.json                  # Button labels and icons
 ├── walking.json               # Acceleration, turning and detour settings
 ├── landscape.json             # Terrain, lake, plants, colours and detail levels
 ├── pond.json                  # Waves, water colours, lilies, reeds and ducks
 └── light.json                 # Sun, sky, haze and shadows
 tests/
 ├── formation.test.js          # Simulates the line-up on the real map
+├── intro.test.js              # The flight clears ground and trees
 ├── landscape.test.js          # Lake, trails and planting rules
+├── life.test.js               # Camp, dog, rabbits, meetings, voices
 ├── models.test.js             # Shipped models and gait blending
 └── pond.test.js               # Waves, lilies, reeds and ducks
 public/models/                 # Character models as served
@@ -127,11 +156,11 @@ The world is described in the files under `src/data/`: change a number or a colo
 
 ## Storage
 
-The site stores nothing. It has no accounts, cookies or server.
+The site stores nothing. It has no accounts, cookies or server. Spoken lines use only voices installed on the device; where none of the accepted voices exists, the bubbles are shown without speech.
 
 ## Replacing the Characters
 
-The models in `public/models/` are ready to use. To rebuild them, put the original GLB files in `downloads/polypizza/` under the names listed in `src/data/cast.json`, then run `npm run models`. Only the animations named there are kept.
+The models in `public/models/` are ready to use. To rebuild them, put the original GLB files in `downloads/polypizza/` and `downloads/animals/` under the names listed in `src/data/cast.json` and `src/data/animals.json`, then run `npm run models`. Only the animations named there are kept.
 
 ## How It Works
 
@@ -161,15 +190,18 @@ When activated, the camera positions at eye height (2.3 units) slightly behind t
 - **Mouse drag** - Rotate camera (OrbitControls)
 - **Scroll** - Zoom in/out
 - **Click character** - Select for tracking
-- **Top bar → Line up / Carry on** - Call everyone into a line, then send them walking again
+- **Dock → Line up / Camp** - Call everyone into a line or to the campfire; **Carry on** sends them walking again
+- **Dock → Sound** - Switch sound on or off
+- **Click the dog** - It barks
 - **Tracker → POV CAM** - Enter first-person view
 - **Tracker → RESET CAM** - Return to default view
-- **Top bar → Tracker** - Toggle HUD visibility
-- **Top bar → Exit** - Return to intro screen
+- **Dock → Tracker** - Show or hide the tracker panel
+- **Dock → Exit** - Return to the welcome screen
+- **Skip intro** - Jump past the opening flight
 
 ## Credits
 
-Character models by [Quaternius](https://quaternius.com/), released as CC0 and downloaded from [Poly Pizza](https://poly.pizza/bundle/Ultimate-Modular-Men-Pack-ZiH8muWqwQ). Their colours are adjusted and unused animations removed.
+Character and dog models by [Quaternius](https://quaternius.com/), released as CC0 and downloaded from [Poly Pizza](https://poly.pizza/bundle/Ultimate-Modular-Men-Pack-ZiH8muWqwQ). Their colours are adjusted and unused animations removed.
 
 ## License
 

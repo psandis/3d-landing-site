@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useCallback } from 'react'
+import { audio } from './audio'
 
 const CharacterContext = createContext()
 
@@ -61,13 +62,30 @@ export function CharacterProvider({ children }) {
 
   const [command, setCommand] = useState(null)
 
-  const lineUp = useCallback(() => {
+  const callTo = useCallback((place) => {
     setPovMode(false)
-    setCommand('line')
+    setCommand(place)
   }, [])
 
   const carryOn = useCallback(() => {
     setCommand(null)
+  }, [])
+
+  // 'welcome', then the opening 'flight', then 'explore'.
+  const [stage, setStage] = useState('welcome')
+  const startIntro = useCallback(() => setStage('flight'), [])
+  const finishIntro = useCallback(() => setStage('explore'), [])
+  const leave = useCallback(() => {
+    setPovMode(false)
+    setCommand(null)
+    setStage('welcome')
+  }, [])
+
+  const [soundOn, setSoundOn] = useState(false)
+
+  const toggleSound = useCallback(() => {
+    audio.set(!audio.on)
+    setSoundOn(audio.on)
   }, [])
 
   const updatePosition = useCallback((id, x, z, terrainY) => {
@@ -79,7 +97,7 @@ export function CharacterProvider({ children }) {
   }, [])
 
   return (
-    <CharacterContext.Provider value={{ selected, selectCharacter, positions, updatePosition, povMode, togglePov, resetCamera, command, lineUp, carryOn }}>
+    <CharacterContext.Provider value={{ selected, selectCharacter, positions, updatePosition, povMode, togglePov, resetCamera, command, callTo, carryOn, soundOn, toggleSound, stage, startIntro, finishIntro, leave }}>
       {children}
     </CharacterContext.Provider>
   )

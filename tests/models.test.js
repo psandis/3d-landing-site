@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import cast from '../src/data/cast.json'
+import animals from '../src/data/animals.json'
 import { gaitFor } from '../src/components/gait'
 
 function describeModel(id) {
@@ -9,7 +10,7 @@ function describeModel(id) {
 }
 
 describe('character models', () => {
-  for (const character of cast.characters) {
+  for (const character of [...cast.characters, { ...animals.dog, colors: {} }]) {
     it(`ships ${character.id} with just the animations it uses`, () => {
       const { size, json } = describeModel(character.id)
       expect(json.animations.map((clip) => clip.name).sort()).toEqual(Object.values(character.clips).sort())

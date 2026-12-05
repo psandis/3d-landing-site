@@ -1,4 +1,6 @@
 import { treePositions } from './worldData'
+import { campObstacles } from './campLayout'
+import { isInWater } from './terrainHeight'
 
 const AVOIDANCE_RADIUS = 5
 const AVOIDANCE_STRENGTH = 8
@@ -62,12 +64,14 @@ export function getAvoidanceForce(px, pz, personId) {
   return { x: forceX, z: forceZ }
 }
 
-export function isInsideAnyTree(x, z) {
-  return treePositions.some(t => {
+const solid = [...treePositions, ...campObstacles]
+
+export function isBlocked(x, z) {
+  return solid.some(t => {
     const dx = x - t.x
     const dz = z - t.z
     return Math.sqrt(dx * dx + dz * dz) < t.radius + 0.5
-  })
+  }) || isInWater(x, z)
 }
 
 export function clampBounds(pos) {

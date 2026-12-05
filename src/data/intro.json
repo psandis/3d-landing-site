@@ -1,0 +1,23 @@
+{
+  "orbit": { "center": [0, 0, -12], "radius": 50, "height": 24, "degreesPerSecond": 3.5, "startDegrees": 25 },
+  "flight": {
+    "seconds": 12,
+    "eye": [[-38, 24, -2], [-26, 14, -42], [-6, 10, -50], [14, 11, -34], [19, 13, -4], [20, 15, 25]],
+    "look": [[-6, 0, -26], [-6, -1, -31], [-3, 0, -25], [3, 1, -17], [4, 1, -11], [0, 0, 0]]
+  },
+  "captions": [
+    { "at": 0.6, "seconds": 3.2, "title": "A living world", "text": "Forest, meadow and a quiet lake" },
+    { "at": 4.4, "seconds": 3.2, "title": "Five explorers", "text": "A dog, rabbits and ducks" },
+    { "at": 8.2, "seconds": 3.4, "title": "Your call", "text": "Line them up or gather round the fire" }
+  ],
+  "words": {
+    "badge": "3D EXPERIENCE",
+    "title": "The",
+    "accent": "Landscape",
+    "subtitle": "A living world. Five explorers. One terrain.",
+    "loading": "Growing the forest",
+    "enter": "Enter World",
+    "skip": "Skip intro"
+  },
+  "patienceSeconds": 12
+}

@@ -102,8 +102,14 @@ export function keepClips({ json, bin }, names) {
 const target = join(root, 'public', cast.folder)
 mkdirSync(target, { recursive: true })
 
-for (const character of cast.characters) {
-  const model = read(join(root, cast.sources, character.source))
+const animals = JSON.parse(readFileSync(join(root, 'src/data/animals.json'), 'utf8'))
+const models = [
+  ...cast.characters.map((character) => ({ ...character, source: join(cast.sources, character.source) })),
+  animals.dog,
+]
+
+for (const character of models) {
+  const model = read(join(root, character.source))
   if (model.json.accessors.some((a) => a.sparse)) throw new Error(`Sparse data is not handled: ${character.source}`)
   const trimmed = keepClips(model, Object.values(character.clips))
   const path = join(target, `${character.id}.glb`)

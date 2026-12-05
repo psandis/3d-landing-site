@@ -1,4 +1,4 @@
-import { getAvoidanceForce, isInsideAnyTree, clampBounds } from './navigation'
+import { getAvoidanceForce, isBlocked, clampBounds } from './navigation'
 import walking from '../data/walking.json'
 
 export function createWalker(start) {
@@ -11,19 +11,19 @@ export function turnToward(current, target, maxStep) {
 }
 
 // Speed changes gradually, both setting off and slowing down.
-function paceToward(walker, target, dt) {
+export function paceToward(walker, target, dt) {
   const change = target - walker.speed
   walker.speed += Math.max(-walking.deceleration * dt, Math.min(walking.acceleration * dt, change))
 }
 
-// Walks along a curve toward the wanted direction, or the nearest free one around a tree.
-function advance(walker, wanted, distance, dt) {
+// Walks along a curve toward the wanted direction, or the nearest free one around an obstacle.
+export function advance(walker, wanted, distance, dt) {
   const course = turnToward(walker.heading, wanted, walking.turnRate * dt)
   for (const degrees of walking.detourDegrees) {
     const angle = course + (degrees * Math.PI) / 180
     const x = walker.x + Math.sin(angle) * distance
     const z = walker.z + Math.cos(angle) * distance
-    if (!isInsideAnyTree(x, z)) {
+    if (!isBlocked(x, z)) {
       walker.x = x
       walker.z = z
       clampBounds(walker)
@@ -62,9 +62,20 @@ function roam(walker, { id, path, speed }, dt) {
   }
 }
 
+// Slows to a halt and turns toward whoever has been met.
+function pause(walker, face, dt) {
+  walker.arrived = false
+  walker.stuckFor = 0
+  paceToward(walker, 0, dt)
+  if (walker.speed > 0.05) advance(walker, face, walker.speed * dt, dt)
+  else walker.heading = turnToward(walker.heading, face, walking.turnRate * dt)
+}
+
 function assemble(walker, { id, speed }, dt, order) {
   const { slot, heading, formation } = order
   const remaining = Math.hypot(slot.x - walker.x, slot.z - walker.z)
+  // A spot left over from an earlier order does not count.
+  if (walker.arrived && remaining > formation.arriveDistance * 2) walker.arrived = false
   if (remaining <= formation.arriveDistance) walker.arrived = true
 
   if (walker.arrived) {
@@ -85,9 +96,10 @@ function assemble(walker, { id, speed }, dt, order) {
   advance(walker, wanted, Math.min(walker.speed * dt, remaining), dt)
 }
 
-// order is null while roaming, otherwise the place the character was told to take.
+// order is null while roaming, { face } during a chat, otherwise a spot to go to.
 export function stepWalker(walker, character, dt, order = null) {
   if (dt <= 0) return
-  if (order) assemble(walker, character, dt, order)
-  else roam(walker, character, dt)
+  if (!order) roam(walker, character, dt)
+  else if (order.face !== undefined) pause(walker, order.face, dt)
+  else assemble(walker, character, dt, order)
 }
