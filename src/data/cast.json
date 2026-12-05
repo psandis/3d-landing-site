@@ -1,0 +1,57 @@
+{
+  "sources": "downloads/polypizza",
+  "folder": "models",
+  "greetFade": 0.3,
+  "characters": [
+    {
+      "id": "explorer",
+      "source": "man-adventurer.glb",
+      "speed": 1.9,
+      "height": 2.35,
+      "modelHeight": 1.849,
+      "stride": { "walk": 1.69, "run": 4.01 },
+      "clips": { "idle": "CharacterArmature|Idle_Neutral", "walk": "CharacterArmature|Walk", "run": "CharacterArmature|Run", "greet": "CharacterArmature|Wave" },
+      "colors": { "Green": "#2563eb", "LightGreen": "#5b8ff5" }
+    },
+    {
+      "id": "hiker",
+      "source": "woman-a.glb",
+      "speed": 1.8,
+      "height": 2.3,
+      "modelHeight": 4.622,
+      "stride": { "walk": 2.12, "run": 5.78 },
+      "clips": { "idle": "HumanArmature|Female_Idle", "walk": "HumanArmature|Female_Walk", "run": "HumanArmature|Female_Run", "greet": "HumanArmature|Female_Clapping" },
+      "colors": { "LightJacket": "#dc2626", "Jacket": "#9f1d1d" }
+    },
+    {
+      "id": "jogger",
+      "source": "man-casual.glb",
+      "speed": 3.8,
+      "height": 2.25,
+      "modelHeight": 1.85,
+      "stride": { "walk": 1.61, "run": 3.83 },
+      "clips": { "idle": "CharacterArmature|Idle_Neutral", "walk": "CharacterArmature|Walk", "run": "CharacterArmature|Run", "greet": "CharacterArmature|Wave" },
+      "colors": { "LightBrown": "#16a34a" }
+    },
+    {
+      "id": "wanderer",
+      "source": "man-hoodie.glb",
+      "speed": 1.5,
+      "height": 2.4,
+      "modelHeight": 1.862,
+      "stride": { "walk": 1.71, "run": 4.06 },
+      "clips": { "idle": "CharacterArmature|Idle_Neutral", "walk": "CharacterArmature|Walk", "run": "CharacterArmature|Run", "greet": "CharacterArmature|Wave" },
+      "colors": { "Purple": "#7c3aed" }
+    },
+    {
+      "id": "scout",
+      "source": "woman-casual.glb",
+      "speed": 2.4,
+      "height": 2.15,
+      "modelHeight": 4.623,
+      "stride": { "walk": 1.98, "run": 5.4 },
+      "clips": { "idle": "HumanArmature|Female_Idle", "walk": "HumanArmature|Female_Walk", "run": "HumanArmature|Female_Run", "greet": "HumanArmature|Female_Clapping" },
+      "colors": { "Shirt": "#0891b2" }
+    }
+  ]
+}

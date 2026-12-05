@@ -59,6 +59,17 @@ export function CharacterProvider({ children }) {
     setPovMode(false)
   }, [])
 
+  const [command, setCommand] = useState(null)
+
+  const lineUp = useCallback(() => {
+    setPovMode(false)
+    setCommand('line')
+  }, [])
+
+  const carryOn = useCallback(() => {
+    setCommand(null)
+  }, [])
+
   const updatePosition = useCallback((id, x, z, terrainY) => {
     setPositions(prev => {
       const p = prev[id]
@@ -68,7 +79,7 @@ export function CharacterProvider({ children }) {
   }, [])
 
   return (
-    <CharacterContext.Provider value={{ selected, selectCharacter, positions, updatePosition, povMode, togglePov, resetCamera }}>
+    <CharacterContext.Provider value={{ selected, selectCharacter, positions, updatePosition, povMode, togglePov, resetCamera, command, lineUp, carryOn }}>
       {children}
     </CharacterContext.Provider>
   )

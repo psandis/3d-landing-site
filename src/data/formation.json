@@ -1,0 +1,12 @@
+{
+  "center": { "x": 7, "z": -3 },
+  "headingDegrees": 20,
+  "spacing": 1.8,
+  "order": ["wanderer", "hiker", "explorer", "jogger", "scout"],
+  "hurry": 1.8,
+  "arriveDistance": 0.15,
+  "approachDistance": 3,
+  "approachAvoidance": 0.15,
+  "camera": { "distance": 12, "height": 4.5, "lookHeight": 1.4, "margin": 1.2, "seconds": 2.5 },
+  "words": { "lineUp": "Line up", "resume": "Carry on" }
+}

@@ -1,10 +1,14 @@
 import { useState } from 'react'
 import TrackerHUD from './TrackerHUD'
+import { useCharacter } from './CharacterContext'
+import formation from '../data/formation.json'
 import './Overlay.css'
 
 export default function Overlay() {
   const [exploring, setExploring] = useState(false)
   const [trackerOpen, setTrackerOpen] = useState(true)
+  const { command, lineUp, carryOn } = useCharacter()
+  const lined = command === 'line'
 
   return (
     <>
@@ -44,6 +48,12 @@ export default function Overlay() {
               <span className="topbar-live">LIVE</span>
             </div>
             <div className="topbar-right">
+              <button
+                className={`topbar-btn ${lined ? 'active' : ''}`}
+                onClick={lined ? carryOn : lineUp}
+              >
+                {lined ? formation.words.resume : formation.words.lineUp}
+              </button>
               <button
                 className={`topbar-btn ${trackerOpen ? 'active' : ''}`}
                 onClick={() => setTrackerOpen(!trackerOpen)}

@@ -1,57 +1,22 @@
-import { useRef, useMemo } from 'react'
-import { Canvas, useFrame } from '@react-three/fiber'
-import { OrbitControls, Sky } from '@react-three/drei'
+import { useRef } from 'react'
+import { Canvas } from '@react-three/fiber'
+import { OrbitControls } from '@react-three/drei'
 import * as THREE from 'three'
 import { useCharacter } from './CharacterContext'
 import Terrain from './Terrain'
-import Explorer from './Explorer'
-import Hiker from './Hiker'
-import Jogger from './Jogger'
-import Wanderer from './Wanderer'
-import Scout from './Scout'
+import Grass from './Grass'
+import Plants from './Plants'
+import Water from './Water'
+import Pond from './Pond'
+import SkyDome from './SkyDome'
+import People from './People'
 import FollowCamera from './FollowCamera'
+import CommandCamera from './CommandCamera'
+import { quality } from './quality'
+import light from '../data/light.json'
 
-function SoftCloud({ position, scale = 1, speed = 0.1 }) {
-  const groupRef = useRef()
-  const puffs = useMemo(() => {
-    const arr = []
-    for (let i = 0; i < 6; i++) {
-      arr.push({
-        pos: [
-          (Math.random() - 0.5) * 4 * scale,
-          (Math.random() - 0.5) * 1.2 * scale,
-          (Math.random() - 0.5) * 2 * scale,
-        ],
-        s: (0.8 + Math.random() * 1.2) * scale,
-      })
-    }
-    return arr
-  }, [scale])
-
-  useFrame((_, delta) => {
-    if (groupRef.current) {
-      groupRef.current.position.x += speed * delta
-      if (groupRef.current.position.x > 70) groupRef.current.position.x = -70
-    }
-  })
-
-  return (
-    <group ref={groupRef} position={position}>
-      {puffs.map((p, i) => (
-        <mesh key={i} position={p.pos}>
-          <sphereGeometry args={[p.s, 8, 8]} />
-          <meshStandardMaterial
-            color="#fff"
-            transparent
-            opacity={0.35}
-            depthWrite={false}
-            side={THREE.FrontSide}
-          />
-        </mesh>
-      ))}
-    </group>
-  )
-}
+// The sky and the shadows use the same sun.
+const sunPosition = new THREE.Vector3(...light.sunDirection).normalize().multiplyScalar(light.sunDistance).toArray()
 
 function SceneContent() {
   const orbitRef = useRef()
@@ -59,58 +24,44 @@ function SceneContent() {
 
   return (
     <>
-      {/* Sky fills entire background */}
-      <Sky
-        distance={450000}
-        sunPosition={[100, 40, 100]}
-        turbidity={8}
-        rayleigh={2}
-        mieCoefficient={0.005}
-        mieDirectionalG={0.8}
-        inclination={0.49}
-        azimuth={0.25}
-      />
+      <SkyDome />
 
       {/* Lighting */}
-      <ambientLight intensity={0.4} />
+      <ambientLight intensity={light.ambientIntensity} />
       <directionalLight
-        position={[15, 20, 10]}
-        intensity={1.5}
+        position={sunPosition}
+        color={light.sunColor}
+        intensity={light.sunIntensity}
         castShadow
-        shadow-mapSize-width={2048}
-        shadow-mapSize-height={2048}
-        shadow-camera-far={80}
-        shadow-camera-left={-40}
-        shadow-camera-right={40}
-        shadow-camera-top={40}
-        shadow-camera-bottom={-40}
+        shadow-mapSize-width={quality.shadowMap}
+        shadow-mapSize-height={quality.shadowMap}
+        shadow-camera-far={light.shadow.far}
+        shadow-camera-left={-light.shadow.reach}
+        shadow-camera-right={light.shadow.reach}
+        shadow-camera-top={light.shadow.reach}
+        shadow-camera-bottom={-light.shadow.reach}
+        shadow-bias={light.shadow.bias}
+        shadow-normalBias={light.shadow.normalBias}
       />
       <hemisphereLight
-        skyColor="#87CEEB"
-        groundColor="#4a8c3f"
-        intensity={0.3}
+        color={light.skyColor}
+        groundColor={light.groundColor}
+        intensity={light.bounceIntensity}
       />
-
-      {/* Clouds */}
-      <SoftCloud position={[-35, 22, -30]} scale={2.5} speed={0.3} />
-      <SoftCloud position={[15, 26, -35]} scale={2} speed={0.4} />
-      <SoftCloud position={[35, 20, 15]} scale={2.2} speed={0.2} />
-      <SoftCloud position={[-25, 28, 20]} scale={2.8} speed={0.35} />
-      <SoftCloud position={[5, 24, -45]} scale={2} speed={0.3} />
-      <SoftCloud position={[45, 21, -20]} scale={2.5} speed={0.15} />
 
       {/* World */}
       <Terrain />
+      <Grass />
+      <Plants />
+      <Water />
+      <Pond />
 
       {/* Characters */}
-      <Explorer />
-      <Hiker />
-      <Jogger />
-      <Wanderer />
-      <Scout />
+      <People />
 
       {/* POV Camera */}
       <FollowCamera enabled={povMode && !!selected} orbitControlsRef={orbitRef} />
+      <CommandCamera orbitControlsRef={orbitRef} />
 
       {/* Controls */}
       <OrbitControls
@@ -126,7 +77,7 @@ function SceneContent() {
       />
 
       {/* Fog */}
-      <fog attach="fog" args={['#87CEEB', 40, 120]} />
+      <fog attach="fog" args={[light.sky.horizon, light.fog.near, light.fog.far]} />
     </>
   )
 }
@@ -135,7 +86,8 @@ export default function Scene() {
   return (
     <div style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', zIndex: 0 }}>
       <Canvas
-        shadows
+        shadows="percentage"
+        dpr={[1, quality.maxPixelRatio]}
         camera={{ position: [20, 15, 25], fov: 50 }}
         gl={{ antialias: true }}
       >

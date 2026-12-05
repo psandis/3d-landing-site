@@ -1,13 +1,35 @@
-// Shared terrain height function
-// The PlaneGeometry is rotated -PI/2 around X, so plane (x, y) maps to world (x, -y).
-// To get height at world position (wx, wz), we use plane coords (wx, -wz).
-export function getTerrainHeight(worldX, worldZ) {
-  const px = worldX
-  const py = -worldZ
-  return (
-    Math.sin(px * 0.3) * 0.8 +
-    Math.cos(py * 0.2) * 0.6 +
-    Math.sin(px * 0.1 + py * 0.1) * 1.5 +
-    Math.cos(px * 0.5) * Math.sin(py * 0.4) * 0.4
-  )
+// The one source of ground height: the mesh, the plants and the characters all use it.
+import landscape from '../data/landscape.json'
+import { layeredNoise, smoothstep } from './noise'
+
+const { waves, roughness, hills, lake } = landscape
+
+function openGround(x, z) {
+  let height = 0
+  for (const wave of waves) height += Math[wave.kind](x * wave.x + z * wave.z) * wave.height
+  height += (layeredNoise(x * roughness.scale, z * roughness.scale) - 0.5) * roughness.height * 2
+
+  const rise = smoothstep(hills.from, hills.to, Math.hypot(x, z))
+  if (rise > 0) height += rise * hills.height * (0.35 + layeredNoise(x * hills.scale, z * hills.scale))
+  return height
+}
+
+export function lakeDistance(x, z) {
+  return Math.hypot(x - lake.x, z - lake.z)
+}
+
+export function getTerrainHeight(x, z) {
+  const height = openGround(x, z)
+  const distance = lakeDistance(x, z)
+  if (distance > lake.radius * 1.7) return height
+
+  // First a level bank all round the water, then the basin dug into it.
+  const level = smoothstep(lake.radius * 1.7, lake.radius * 1.15, distance)
+  const banked = height + (lake.level + lake.bank - height) * level
+  const dug = smoothstep(lake.radius * 1.15, lake.radius * 0.55, distance)
+  return banked + (lake.level - lake.depth - banked) * dug
+}
+
+export function isInWater(x, z) {
+  return lakeDistance(x, z) < lake.radius * 1.2 && getTerrainHeight(x, z) < lake.level + 0.1
 }

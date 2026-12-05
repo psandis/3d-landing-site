@@ -1,0 +1,10 @@
+{
+  "waypointReach": 2,
+  "turnRate": 6,
+  "acceleration": 3.5,
+  "deceleration": 4,
+  "creep": 0.25,
+  "stuckSpeed": 0.5,
+  "stuckSeconds": 0.8,
+  "detourDegrees": [0, 35, -35, 70, -70, 105, -105]
+}

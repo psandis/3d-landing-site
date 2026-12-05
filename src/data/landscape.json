@@ -1,0 +1,46 @@
+{
+  "size": 280,
+  "segments": 340,
+  "waves": [
+    { "kind": "sin", "x": 0.3, "z": 0, "height": 0.8 },
+    { "kind": "cos", "x": 0, "z": -0.2, "height": 0.6 },
+    { "kind": "sin", "x": 0.1, "z": -0.1, "height": 1.5 }
+  ],
+  "roughness": { "scale": 0.22, "height": 0.45 },
+  "hills": { "from": 68, "to": 125, "height": 17, "scale": 0.035 },
+  "lake": { "x": -6, "z": -31, "radius": 12, "level": -0.9, "depth": 1.6, "bank": 0.5 },
+  "trail": { "width": 0.42, "soft": 0.55 },
+  "ground": {
+    "grassDark": "#3f6f2a",
+    "grassLight": "#7c9c3c",
+    "dryGrass": "#a59a4e",
+    "soil": "#8a6a44",
+    "rock": "#7d7a72",
+    "sand": "#c9b27c",
+    "lakeBed": "#3d4a38",
+    "high": "#5f7350"
+  },
+  "grass": {
+    "radius": 58,
+    "tuftHeight": 0.33,
+    "base": "#35611f",
+    "tips": ["#9fc04a", "#86ad3f", "#b7bd5a"],
+    "wind": 0.16
+  },
+  "trees": {
+    "distant": 520,
+    "distantFrom": 66,
+    "distantTo": 112,
+    "birchShare": 0.28,
+    "spruceColors": ["#24502c", "#2f6034", "#1f4a30"],
+    "birchColors": ["#7da23c", "#93ad41", "#6c9438"]
+  },
+  "rocks": { "count": 150, "radius": 62, "color": "#8d8a82" },
+  "bushes": { "count": 220, "radius": 62, "colors": ["#40692b", "#567c30", "#35602f"] },
+  "flowers": { "count": 1400, "radius": 45, "colors": ["#f4f1de", "#f2cc3f", "#b58ae0", "#e8715d"] },
+  "quality": {
+    "desktop": { "tufts": 26000, "flowerShare": 1, "maxPixelRatio": 1.75, "shadowMap": 4096 },
+    "mobile": { "tufts": 9000, "flowerShare": 0.4, "maxPixelRatio": 1.5, "shadowMap": 1024 }
+  },
+  "seed": 42
+}

@@ -1,124 +1,61 @@
-import { useMemo, useRef } from 'react'
-import { useFrame } from '@react-three/fiber'
+import { useMemo } from 'react'
 import * as THREE from 'three'
-import { getTerrainHeight } from './terrainHeight'
-import { treePositions } from './worldData'
+import landscape from '../data/landscape.json'
+import { getTerrainHeight, lakeDistance } from './terrainHeight'
+import { trailDistance } from './scatter'
+import { layeredNoise, valueNoise, smoothstep } from './noise'
 
-function createTerrainGeometry(width, depth, widthSegments, depthSegments) {
-  const geometry = new THREE.PlaneGeometry(width, depth, widthSegments, depthSegments)
-  const positions = geometry.attributes.position.array
+const { size, segments, lake, trail, ground } = landscape
 
-  for (let i = 0; i < positions.length; i += 3) {
-    const x = positions[i]
-    const y = positions[i + 1]
-    // Use raw plane coords directly (not world coords)
-    positions[i + 2] =
-      Math.sin(x * 0.3) * 0.8 +
-      Math.cos(y * 0.2) * 0.6 +
-      Math.sin(x * 0.1 + y * 0.1) * 1.5 +
-      Math.cos(x * 0.5) * Math.sin(y * 0.4) * 0.4
+function createGround() {
+  const geometry = new THREE.PlaneGeometry(size, size, segments, segments)
+  geometry.rotateX(-Math.PI / 2)
+  const positions = geometry.attributes.position
+  for (let i = 0; i < positions.count; i++) {
+    positions.setY(i, getTerrainHeight(positions.getX(i), positions.getZ(i)))
   }
-
   geometry.computeVertexNormals()
+  paint(geometry)
   return geometry
 }
 
-function Grass({ count = 5000 }) {
-  const meshRef = useRef()
-  const dummy = useMemo(() => new THREE.Object3D(), [])
+// Colours the ground by what is there: meadow, dry patches, slopes, trails and shore.
+function paint(geometry) {
+  const palette = Object.fromEntries(Object.entries(ground).map(([name, hex]) => [name, new THREE.Color(hex)]))
+  const positions = geometry.attributes.position
+  const normals = geometry.attributes.normal
+  const colors = new Float32Array(positions.count * 3)
+  const color = new THREE.Color()
 
-  const { matrices, swayOffsets } = useMemo(() => {
-    const m = []
-    const offsets = []
-    for (let i = 0; i < count; i++) {
-      const x = (Math.random() - 0.5) * 150
-      const z = (Math.random() - 0.5) * 150
-      const terrainY = getTerrainHeight(x, z)
+  for (let i = 0; i < positions.count; i++) {
+    const x = positions.getX(i)
+    const y = positions.getY(i)
+    const z = positions.getZ(i)
+    const steep = 1 - normals.getY(i)
 
-      dummy.position.set(x, terrainY, z)
-      dummy.rotation.set(0, Math.random() * Math.PI, 0)
-      dummy.scale.setScalar(0.3 + Math.random() * 0.5)
-      dummy.updateMatrix()
-      m.push(dummy.matrix.clone())
-      offsets.push(Math.random() * Math.PI * 2)
+    color.copy(palette.grassDark).lerp(palette.grassLight, smoothstep(0.3, 0.7, layeredNoise(x * 0.09, z * 0.09)))
+    color.lerp(palette.dryGrass, smoothstep(0.58, 0.8, layeredNoise(x * 0.045 + 31, z * 0.045 + 17)) * 0.8)
+    color.lerp(palette.high, smoothstep(5, 13, y))
+    color.lerp(palette.rock, smoothstep(0.16, 0.34, steep))
+    color.lerp(palette.soil, 1 - smoothstep(trail.width, trail.width + trail.soft, trailDistance(x, z)))
+
+    if (lakeDistance(x, z) < lake.radius * 1.5) {
+      color.lerp(palette.sand, 1 - smoothstep(lake.level + 0.1, lake.level + 0.55, y))
+      color.lerp(palette.lakeBed, smoothstep(lake.level, lake.level - 0.8, y))
     }
-    return { matrices: m, swayOffsets: offsets }
-  }, [count, dummy])
 
-  useFrame(({ clock }) => {
-    if (!meshRef.current) return
-    const t = clock.getElapsedTime()
-    for (let i = 0; i < count; i++) {
-      dummy.matrix.copy(matrices[i])
-      dummy.matrix.decompose(dummy.position, dummy.quaternion, dummy.scale)
-      dummy.rotation.z = Math.sin(t * 1.5 + swayOffsets[i]) * 0.1
-      dummy.updateMatrix()
-      meshRef.current.setMatrixAt(i, dummy.matrix)
-    }
-    meshRef.current.instanceMatrix.needsUpdate = true
-  })
-
-  return (
-    <instancedMesh ref={meshRef} args={[null, null, count]}>
-      <coneGeometry args={[0.05, 0.6, 4]} />
-      <meshStandardMaterial color="#3a7d44" />
-    </instancedMesh>
-  )
-}
-
-function Trees() {
-  const positions = useMemo(() => {
-    return treePositions.map(t => ({
-      x: t.x,
-      y: getTerrainHeight(t.x, t.z),
-      z: t.z,
-      scale: t.radius / 1.8 // reverse the scale from worldData
-    }))
-  }, [])
-
-  return (
-    <group>
-      {positions.map((p, i) => (
-        <group key={i} position={[p.x, p.y, p.z]} scale={p.scale}>
-          <mesh position={[0, 1, 0]}>
-            <cylinderGeometry args={[0.1, 0.2, 2, 6]} />
-            <meshStandardMaterial color="#5c3a1e" />
-          </mesh>
-          <mesh position={[0, 2.7, 0]}>
-            <coneGeometry args={[1.2, 2.5, 8]} />
-            <meshStandardMaterial color="#2d5a27" />
-          </mesh>
-          <mesh position={[0, 3.5, 0]}>
-            <coneGeometry args={[0.8, 2, 8]} />
-            <meshStandardMaterial color="#347a2e" />
-          </mesh>
-        </group>
-      ))}
-    </group>
-  )
+    color.multiplyScalar(0.9 + valueNoise(x * 1.7, z * 1.7) * 0.2)
+    color.toArray(colors, i * 3)
+  }
+  geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3))
 }
 
 export default function Terrain() {
-  const geometry = useMemo(
-    () => createTerrainGeometry(200, 200, 200, 200),
-    []
-  )
+  const geometry = useMemo(() => createGround(), [])
 
   return (
-    <group>
-      <mesh
-        geometry={geometry}
-        rotation={[-Math.PI / 2, 0, 0]}
-        receiveShadow
-      >
-        <meshStandardMaterial
-          color="#4a8c3f"
-          flatShading
-          roughness={0.9}
-        />
-      </mesh>
-      <Grass />
-      <Trees />
-    </group>
+    <mesh geometry={geometry} receiveShadow>
+      <meshStandardMaterial vertexColors roughness={0.95} />
+    </mesh>
   )
 }
