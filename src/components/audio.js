@@ -1,6 +1,8 @@
 // All sound is made in the browser: no files, and silent until the visitor turns it on.
 import settings from '../data/audio.json'
 import { chooseVoice } from './voices'
+import { timeStore } from './timeStore'
+import { darknessAt } from './timeOfDay'
 
 let context = null
 let nodes = null
@@ -43,6 +45,11 @@ function tone(from, to, start, length, volume, type = 'sine') {
 
 function sing() {
   const { birds } = settings
+  // The birds are quiet after dark.
+  if (darknessAt(timeStore.hour) > 0.5) {
+    birdTimer = setTimeout(sing, birds.max * 1000)
+    return
+  }
   const note = birds.notes[Math.floor(Math.random() * birds.notes.length)]
   const chirps = 2 + Math.floor(Math.random() * 4)
   for (let i = 0; i < chirps; i++) {

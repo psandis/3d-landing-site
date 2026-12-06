@@ -1,8 +1,9 @@
 import { useRef } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { OrbitControls } from '@react-three/drei'
-import * as THREE from 'three'
 import { useCharacter } from './CharacterContext'
+import Lighting from './Lighting'
+import TimeKeeper from './TimeKeeper'
 import Terrain from './Terrain'
 import Grass from './Grass'
 import Plants from './Plants'
@@ -19,9 +20,6 @@ import IntroCamera from './IntroCamera'
 import { quality } from './quality'
 import light from '../data/light.json'
 
-// The sky and the shadows use the same sun.
-const sunPosition = new THREE.Vector3(...light.sunDirection).normalize().multiplyScalar(light.sunDistance).toArray()
-
 function SceneContent() {
   const orbitRef = useRef()
   const { povMode, selected, stage } = useCharacter()
@@ -30,28 +28,8 @@ function SceneContent() {
     <>
       <SkyDome />
 
-      {/* Lighting */}
-      <ambientLight intensity={light.ambientIntensity} />
-      <directionalLight
-        position={sunPosition}
-        color={light.sunColor}
-        intensity={light.sunIntensity}
-        castShadow
-        shadow-mapSize-width={quality.shadowMap}
-        shadow-mapSize-height={quality.shadowMap}
-        shadow-camera-far={light.shadow.far}
-        shadow-camera-left={-light.shadow.reach}
-        shadow-camera-right={light.shadow.reach}
-        shadow-camera-top={light.shadow.reach}
-        shadow-camera-bottom={-light.shadow.reach}
-        shadow-bias={light.shadow.bias}
-        shadow-normalBias={light.shadow.normalBias}
-      />
-      <hemisphereLight
-        color={light.skyColor}
-        groundColor={light.groundColor}
-        intensity={light.bounceIntensity}
-      />
+      <TimeKeeper />
+      <Lighting />
 
       {/* World */}
       <Terrain />
@@ -85,7 +63,7 @@ function SceneContent() {
       />
 
       {/* Fog */}
-      <fog attach="fog" args={[light.sky.horizon, light.fog.near, light.fog.far]} />
+      <fog attach="fog" args={['#c3dcee', light.fog.near, light.fog.far]} />
     </>
   )
 }

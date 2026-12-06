@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import TrackerHUD from './TrackerHUD'
 import Dock from './Dock'
+import Clock from './Clock'
 import { Welcome, Flight } from './Welcome'
 import { useCharacter } from './CharacterContext'
 import { isSmallDevice } from './quality'
@@ -19,6 +20,7 @@ export default function Overlay() {
     <>
       <header className="topbar">
         <span className="topbar-logo">{dock.logo}</span>
+        <Clock />
         <span className="topbar-status">
           <span className="topbar-dot live" />
           <span className="topbar-live">{dock.live}</span>

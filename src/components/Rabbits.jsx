@@ -5,6 +5,8 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { createRabbits, stepRabbit } from './hopping'
 import { tint } from './plantShapes'
 import { personPositions } from './navigation'
+import { timeStore } from './timeStore'
+import { darknessAt } from './timeOfDay'
 import { getTerrainHeight } from './terrainHeight'
 import animals from '../data/animals.json'
 
@@ -41,10 +43,11 @@ export default function Rabbits({ dogRef }) {
 
   useFrame((_, delta) => {
     if (!rabbitsRef.current) return
+    const asleep = darknessAt(timeStore.hour) > 0.6
     const threats = Object.values(personPositions)
     if (dogRef.current) threats.push(dogRef.current)
     rabbitsRef.current.forEach((rabbit, i) => {
-      stepRabbit(rabbit, threats, Math.min(delta, 0.05))
+      stepRabbit(rabbit, threats, Math.min(delta, 0.05), asleep)
       const mesh = meshes.current[i]
       mesh.position.set(rabbit.x, getTerrainHeight(rabbit.x, rabbit.z) + rabbit.lift, rabbit.z)
       mesh.rotation.set(rabbit.jump ? Math.cos(rabbit.jump.done * Math.PI) * -0.45 : 0, rabbit.heading, 0, 'YXZ')

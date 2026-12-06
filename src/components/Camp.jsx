@@ -1,9 +1,11 @@
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
-import { createLog, createHearth, createTent } from './campShapes'
-import { campPoint, tentSpot } from './campLayout'
+import { createLog, createHearth, createTent, createDogBed } from './campShapes'
+import { campPoint, tentSpot, dogSpot } from './campLayout'
 import { getTerrainHeight } from './terrainHeight'
+import { timeStore } from './timeStore'
+import { darknessAt } from './timeOfDay'
 import camp from '../data/camp.json'
 
 const { center, fire, seat, tent } = camp
@@ -21,7 +23,10 @@ function Flames() {
       flame.scale.set(1 - flicker * 0.12, 1 + flicker * 0.32, 1 - flicker * 0.12)
       flame.rotation.y = t * (0.8 + i * 0.2)
     })
-    light.current.intensity = fire.lightStrength * (1 + Math.sin(t * 11) * 0.08 + Math.sin(t * 23) * 0.06)
+    // After dark the fire is the main light, strong enough to tell the people apart.
+    const dark = darknessAt(timeStore.hour)
+    light.current.intensity = fire.lightStrength * (1 + dark * fire.nightBoost) * (1 + Math.sin(t * 11) * 0.08 + Math.sin(t * 23) * 0.06)
+    light.current.distance = fire.lightReach + dark * fire.nightReach
   })
 
   return (
@@ -48,7 +53,7 @@ function Flames() {
           )
         })}
       </group>
-      <pointLight ref={light} position={[0, 0.8, 0]} color={fire.light} distance={11} decay={1.6} />
+      <pointLight ref={light} position={[0, 0.8, 0]} color={fire.light} decay={1.6} />
     </>
   )
 }
@@ -79,7 +84,7 @@ function Smoke() {
 
 export default function Camp() {
   const shapes = useMemo(
-    () => ({ log: createLog(seat.length, logRadius), hearth: createHearth(fire.radius * 0.75), tent: createTent(tent.color) }),
+    () => ({ log: createLog(seat.length, logRadius), hearth: createHearth(fire.radius * 0.75), tent: createTent(tent.color), bed: createDogBed() }),
     []
   )
   const logs = Object.values(camp.seats).map((degrees) => campPoint(degrees, camp.radius + seat.behind))
@@ -99,6 +104,11 @@ export default function Camp() {
           <meshStandardMaterial vertexColors roughness={0.9} />
         </mesh>
       ))}
+
+      {/* The dog's bed, where it settles for the night */}
+      <mesh geometry={shapes.bed} position={[dogSpot.x, getTerrainHeight(dogSpot.x, dogSpot.z), dogSpot.z]} castShadow receiveShadow>
+        <meshStandardMaterial vertexColors roughness={0.95} />
+      </mesh>
 
       {/* The tent opens toward the fire */}
       <mesh

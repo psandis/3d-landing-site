@@ -2,7 +2,8 @@ import { useLayoutEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import landscape from '../data/landscape.json'
-import { scatter, trailDistance } from './scatter'
+import { scatter, trailDistance, flowerPatches } from './scatter'
+import { getTerrainHeight } from './terrainHeight'
 import { seededRandom, smoothstep } from './noise'
 import { quality } from './quality'
 
@@ -65,10 +66,21 @@ function addWind(shader) {
 export default function Grass() {
   const meshRef = useRef()
   const geometry = useMemo(() => createTuft(), [])
-  const spots = useMemo(
-    () => scatter({ count: quality.tufts, radius: grass.radius, seed: seed + 1, clearOfTrails: trail.width + 0.3 }),
-    []
-  )
+  const spots = useMemo(() => {
+    const meadow = scatter({ count: quality.tufts, radius: grass.radius, seed: seed + 1, clearOfTrails: trail.width + 0.3 })
+    // Flowers grow among tall grass, so every patch gets a crowd of tufts of its own.
+    const rand = seededRandom(seed + 11)
+    const among = flowerPatches(quality.flowerShare).flatMap((patch) =>
+      Array.from({ length: grass.aroundFlowers }, () => {
+        const angle = rand() * Math.PI * 2
+        const reach = Math.sqrt(rand()) * 1.9
+        const x = patch.x + Math.cos(angle) * reach
+        const z = patch.z + Math.sin(angle) * reach
+        return { x, z, y: getTerrainHeight(x, z), turn: rand() * Math.PI * 2, size: 0.7 + rand() * 0.3, pick: rand() }
+      })
+    )
+    return [...meadow, ...among]
+  }, [])
 
   useLayoutEffect(() => {
     const dummy = new THREE.Object3D()

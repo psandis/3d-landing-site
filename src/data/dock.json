@@ -5,6 +5,8 @@
     "line": { "label": "Line up", "icon": "M4 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm8 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm8 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM2 20v-9h4v9H2Zm8 0v-9h4v9h-4Zm8 0v-9h4v9h-4Z" },
     "camp": { "label": "Camp", "icon": "M12 3 2 20h7l3-5 3 5h7L12 3Z" },
     "resume": { "label": "Carry on", "icon": "M7 4v16l13-8L7 4Z" },
+    "time": { "label": "Time", "icon": "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 5h-2v6l5 3 1-1.7-4-2.3V7Z" },
+    "evening": { "label": "At the fire", "icon": "M12 2s5 4.5 5 9.5a5 5 0 0 1-10 0c0-1.7.7-3 1.6-4C8.6 9.6 10 10.5 10 10.5S9 6 12 2Zm0 18a3 3 0 0 0 3-3c0-1.6-1.5-2.6-3-4-1.5 1.4-3 2.4-3 4a3 3 0 0 0 3 3Z" },
     "tracker": { "label": "Tracker", "icon": "M12 2a8 8 0 0 0-8 8c0 6 8 12 8 12s8-6 8-12a8 8 0 0 0-8-8Zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z" },
     "soundOn": { "label": "Sound on", "icon": "M3 9v6h4l6 5V4L7 9H3Zm13-1v8a4.5 4.5 0 0 0 0-8Zm0-5v2.2a7 7 0 0 1 0 13.6V21a9 9 0 0 0 0-18Z" },
     "soundOff": { "label": "Sound off", "icon": "M3 9v6h4l6 5V4L7 9H3Zm13.4 0L15 10.4l1.6 1.6-1.6 1.6 1.4 1.4 1.6-1.6 1.6 1.6 1.4-1.4-1.6-1.6 1.6-1.6L19.6 9 18 10.6 16.4 9Z" },

@@ -22,6 +22,7 @@
   },
   "grass": {
     "radius": 58,
+    "aroundFlowers": 22,
     "tuftHeight": 0.33,
     "base": "#35611f",
     "tips": ["#9fc04a", "#86ad3f", "#b7bd5a"],

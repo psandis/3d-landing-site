@@ -14,6 +14,12 @@
   font-family: 'Inter', sans-serif;
 }
 
+.topbar .clock {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
 .topbar-logo {
   font-size: 12px;
   font-weight: 800;

@@ -127,8 +127,8 @@
 .flight-veil {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at center, #ffffff, #d5e8f7);
-  animation: clear-away 1.8s ease-out both;
+  background: radial-gradient(ellipse at center, rgba(235, 244, 252, 0.8), rgba(213, 232, 247, 0.8));
+  animation: clear-away 3.2s ease-in-out both;
 }
 
 .flight-bar {

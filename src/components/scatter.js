@@ -40,6 +40,15 @@ export function scatter({ count, radius, from = 0, seed, clearOfTrails = 0 }) {
   return spots
 }
 
+export const FLOWERS_PER_PATCH = 14
+
+// The meadow patches where flowers grow, shared so the grass can gather round them.
+export function flowerPatches(share) {
+  const { flowers, seed } = landscape
+  const count = Math.ceil(Math.round(flowers.count * share) / FLOWERS_PER_PATCH)
+  return scatter({ count, radius: flowers.radius, seed: seed + 6, clearOfTrails: 2 })
+}
+
 export function pickQuality(isSmallDevice) {
   return landscape.quality[isSmallDevice ? 'mobile' : 'desktop']
 }

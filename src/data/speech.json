@@ -1,55 +1,224 @@
 {
   "bubbleSeconds": 3.6,
-  "meet": { "distance": 3.4, "seconds": 5, "replyAfter": 2.2, "cooldown": 30 },
-  "campChat": { "min": 9, "max": 28 },
+  "meet": {
+    "distance": 3.4,
+    "seconds": 5,
+    "replyAfter": 2.2,
+    "cooldown": 30
+  },
+  "campChat": {
+    "min": 9,
+    "max": 28
+  },
   "voices": {
-    "explorer": { "names": ["Daniel", "Microsoft David", "Microsoft George"], "pitch": 0.95, "rate": 1.0 },
-    "hiker": { "names": ["Karen", "Microsoft Zira", "Microsoft Hazel"], "pitch": 1.0, "rate": 0.97 },
-    "jogger": { "names": ["Rishi", "Microsoft Mark", "Daniel"], "pitch": 1.05, "rate": 1.08 },
-    "wanderer": { "names": ["Daniel", "Microsoft George", "Microsoft David"], "pitch": 0.9, "rate": 0.92 },
-    "scout": { "names": ["Samantha", "Moira", "Tessa", "Microsoft Hazel"], "pitch": 1.08, "rate": 1.02 }
+    "explorer": {
+      "names": [
+        "Daniel",
+        "Microsoft David",
+        "Microsoft George"
+      ],
+      "pitch": 0.95,
+      "rate": 1
+    },
+    "hiker": {
+      "names": [
+        "Karen",
+        "Microsoft Zira",
+        "Microsoft Hazel"
+      ],
+      "pitch": 1,
+      "rate": 0.97
+    },
+    "jogger": {
+      "names": [
+        "Rishi",
+        "Microsoft Mark",
+        "Daniel"
+      ],
+      "pitch": 1.05,
+      "rate": 1.08
+    },
+    "wanderer": {
+      "names": [
+        "Daniel",
+        "Microsoft George",
+        "Microsoft David"
+      ],
+      "pitch": 0.9,
+      "rate": 0.92
+    },
+    "scout": {
+      "names": [
+        "Samantha",
+        "Moira",
+        "Tessa",
+        "Microsoft Hazel"
+      ],
+      "pitch": 1.08,
+      "rate": 1.02
+    }
   },
   "lines": {
     "explorer": {
-      "line": ["All present and mapped.", "Reporting in."],
-      "camp": ["Good spot. I'm marking this on the map.", "Finally, a seat."],
-      "meet": ["Found anything out there?", "Which way did you come?"],
-      "reply": ["Only the scenic route.", "Mostly trees. Good trees."],
-      "chat": ["There is a hill north of here I haven't climbed.", "Look at that sky."],
-      "click": ["Hello there!", "Need directions?"]
+      "line": [
+        "All present and mapped.",
+        "Reporting in."
+      ],
+      "camp": [
+        "Good spot. I'm marking this on the map.",
+        "Finally, a seat."
+      ],
+      "meet": [
+        "Found anything out there?",
+        "Which way did you come?"
+      ],
+      "reply": [
+        "Only the scenic route.",
+        "Mostly trees. Good trees."
+      ],
+      "chat": [
+        "There is a hill north of here I haven't climbed.",
+        "Look at that sky."
+      ],
+      "click": [
+        "Hello there!",
+        "Need directions?"
+      ],
+      "night": [
+        "The stars are better out here than on any map.",
+        "Moon is bright tonight."
+      ]
     },
     "hiker": {
-      "line": ["Boots on the line.", "Ready when you are."],
-      "camp": ["Boots off at last.", "Now this is a good fire."],
-      "meet": ["Lovely day for it.", "How are the legs?"],
-      "reply": ["Still going strong.", "Could walk all night."],
-      "chat": ["I crossed the Alps with worse shoes.", "Pass the coffee."],
-      "click": ["Hi! Walk with me?", "Morning!"]
+      "line": [
+        "Boots on the line.",
+        "Ready when you are."
+      ],
+      "camp": [
+        "Boots off at last.",
+        "Now this is a good fire."
+      ],
+      "meet": [
+        "Lovely day for it.",
+        "How are the legs?"
+      ],
+      "reply": [
+        "Still going strong.",
+        "Could walk all night."
+      ],
+      "chat": [
+        "I crossed the Alps with worse shoes.",
+        "Pass the coffee."
+      ],
+      "click": [
+        "Hi! Walk with me?",
+        "Morning!"
+      ],
+      "night": [
+        "Nothing beats a night sky and warm hands.",
+        "I can see the Plough from here."
+      ]
     },
     "jogger": {
-      "line": ["Did I win?", "Barely warmed up."],
-      "camp": ["Okay, five minutes. Maybe six.", "Rest day starts now."],
-      "meet": ["Can't stop long!", "Race you to the lake?"],
-      "reply": ["You're on.", "After my coffee."],
-      "chat": ["My dog is faster than me.", "That was a personal best."],
-      "click": ["Keep up!", "Hey!"]
+      "line": [
+        "Did I win?",
+        "Barely warmed up."
+      ],
+      "camp": [
+        "Okay, five minutes. Maybe six.",
+        "Rest day starts now."
+      ],
+      "meet": [
+        "Can't stop long!",
+        "Race you to the lake?"
+      ],
+      "reply": [
+        "You're on.",
+        "After my coffee."
+      ],
+      "chat": [
+        "My dog is faster than me.",
+        "That was a personal best."
+      ],
+      "click": [
+        "Keep up!",
+        "Hey!"
+      ],
+      "night": [
+        "Even I can sit still after dark.",
+        "Look at that moon."
+      ]
     },
     "wanderer": {
-      "line": ["A line. How organised.", "I was coming anyway."],
-      "camp": ["I could stay here forever.", "Warm. Nice."],
-      "meet": ["No hurry, is there?", "Did you see the ducks?"],
-      "reply": ["Ducks are doing fine.", "None at all."],
-      "chat": ["The fire looks like it's thinking.", "I forgot where I was going."],
-      "click": ["Oh. Hello.", "Peace."]
+      "line": [
+        "A line. How organised.",
+        "I was coming anyway."
+      ],
+      "camp": [
+        "I could stay here forever.",
+        "Warm. Nice."
+      ],
+      "meet": [
+        "No hurry, is there?",
+        "Did you see the ducks?"
+      ],
+      "reply": [
+        "Ducks are doing fine.",
+        "None at all."
+      ],
+      "chat": [
+        "The fire looks like it's thinking.",
+        "I forgot where I was going."
+      ],
+      "click": [
+        "Oh. Hello.",
+        "Peace."
+      ],
+      "night": [
+        "Now this is what I was walking toward.",
+        "The stars look close enough to touch."
+      ]
     },
     "scout": {
-      "line": ["First in, as usual.", "All clear."],
-      "camp": ["I checked the area. No bears.", "Good, you made it."],
-      "meet": ["Path is clear ahead.", "Seen any rabbits?"],
-      "reply": ["Two by the big spruce.", "All quiet."],
-      "chat": ["I never get lost. Mostly.", "Listen. Birds."],
-      "click": ["Spotted me, huh?", "Hi!"]
+      "line": [
+        "First in, as usual.",
+        "All clear."
+      ],
+      "camp": [
+        "I checked the area. No bears.",
+        "Good, you made it."
+      ],
+      "meet": [
+        "Path is clear ahead.",
+        "Seen any rabbits?"
+      ],
+      "reply": [
+        "Two by the big spruce.",
+        "All quiet."
+      ],
+      "chat": [
+        "I never get lost. Mostly.",
+        "Listen. Birds."
+      ],
+      "click": [
+        "Spotted me, huh?",
+        "Hi!"
+      ],
+      "night": [
+        "Quiet night. I like it.",
+        "I counted fifty stars already."
+      ]
     },
-    "dog": { "click": ["Woof!"], "chat": ["Woof woof!"] }
+    "dog": {
+      "click": [
+        "Woof!"
+      ],
+      "chat": [
+        "Woof woof!"
+      ],
+      "night": [
+        "Woof."
+      ]
+    }
   }
 }

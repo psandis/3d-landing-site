@@ -1,14 +1,17 @@
 {
-  "orbit": { "center": [0, 0, -12], "radius": 50, "height": 24, "degreesPerSecond": 3.5, "startDegrees": 25 },
+  "orbit": { "center": [0, 0, -12], "radius": 50, "height": 24, "baseDegrees": 280, "swayDegrees": 30, "periodSeconds": 80 },
   "flight": {
-    "seconds": 12,
-    "eye": [[-38, 24, -2], [-26, 14, -42], [-6, 10, -50], [14, 11, -34], [19, 13, -4], [20, 15, 25]],
-    "look": [[-6, 0, -26], [-6, -1, -31], [-3, 0, -25], [3, 1, -17], [4, 1, -11], [0, 0, 0]]
+    "seconds": 30,
+    "easeIn": 3,
+    "easeOut": 4,
+    "eye": [[-34, 22, -6], [-34, 18, -36], [-12, 17, -64], [14, 15, -48], [30, 14, -14], [20, 15, 25]],
+    "look": [[-8, 0, -24], [-6, -1, -31], [-3, 0, -26], [4, 1, -14], [2, 0, -4], [0, 0, 0]]
   },
+  "limits": { "speed": 9, "turnDegreesPerSecond": 14 },
   "captions": [
-    { "at": 0.6, "seconds": 3.2, "title": "A living world", "text": "Forest, meadow and a quiet lake" },
-    { "at": 4.4, "seconds": 3.2, "title": "Five explorers", "text": "A dog, rabbits and ducks" },
-    { "at": 8.2, "seconds": 3.4, "title": "Your call", "text": "Line them up or gather round the fire" }
+    { "at": 1.5, "seconds": 5, "title": "A living world", "text": "Forest, meadow and a quiet lake" },
+    { "at": 11.5, "seconds": 5, "title": "Five explorers", "text": "A dog, rabbits and ducks" },
+    { "at": 21, "seconds": 5.5, "title": "Your call", "text": "Line them up, or gather round the fire" }
   ],
   "words": {
     "badge": "3D EXPERIENCE",

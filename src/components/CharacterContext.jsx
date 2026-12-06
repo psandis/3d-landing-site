@@ -1,4 +1,6 @@
-import { createContext, useContext, useState, useCallback } from 'react'
+import { createContext, useContext, useState, useCallback, useSyncExternalStore } from 'react'
+import { timeStore } from './timeStore'
+import { isEvening } from './timeOfDay'
 import { audio } from './audio'
 
 const CharacterContext = createContext()
@@ -60,7 +62,10 @@ export function CharacterProvider({ children }) {
     setPovMode(false)
   }, [])
 
-  const [command, setCommand] = useState(null)
+  const [asked, setCommand] = useState(null)
+  // From dusk until dawn everyone gathers at the fire, whatever was asked.
+  const evening = useSyncExternalStore(timeStore.subscribe, () => isEvening(timeStore.hour))
+  const command = evening ? 'camp' : asked
 
   const callTo = useCallback((place) => {
     setPovMode(false)
@@ -97,7 +102,7 @@ export function CharacterProvider({ children }) {
   }, [])
 
   return (
-    <CharacterContext.Provider value={{ selected, selectCharacter, positions, updatePosition, povMode, togglePov, resetCamera, command, callTo, carryOn, soundOn, toggleSound, stage, startIntro, finishIntro, leave }}>
+    <CharacterContext.Provider value={{ selected, selectCharacter, positions, updatePosition, povMode, togglePov, resetCamera, command, evening, callTo, carryOn, soundOn, toggleSound, stage, startIntro, finishIntro, leave }}>
       {children}
     </CharacterContext.Provider>
   )

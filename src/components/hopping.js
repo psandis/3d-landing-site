@@ -56,7 +56,8 @@ function leap(rabbit, threat) {
   }
 }
 
-export function stepRabbit(rabbit, threats, dt) {
+// asleep keeps a rabbit still unless something comes close.
+export function stepRabbit(rabbit, threats, dt, asleep = false) {
   const threat = nearest(rabbit, threats)
   rabbit.fleeing = Boolean(threat)
 
@@ -73,6 +74,7 @@ export function stepRabbit(rabbit, threats, dt) {
     return
   }
 
+  if (asleep && !threat) return
   rabbit.wait -= dt
   if (threat || rabbit.wait <= 0) leap(rabbit, threat)
 }

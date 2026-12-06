@@ -76,6 +76,23 @@ export function createRock() {
   return tint(roughen(new THREE.IcosahedronGeometry(0.5, 1), 0.8, 3).scale(1.2, 0.7, 1), '#ffffff', 0.35)
 }
 
+// A flower head of five petals round a middle, on a stem; the head takes its colour from the copy.
 export function createFlower() {
-  return tint(new THREE.OctahedronGeometry(0.055, 0).scale(1, 0.6, 1).translate(0, 0.27, 0), '#ffffff', 0.15)
+  const petals = Array.from({ length: 5 }, (_, i) => {
+    const angle = (i / 5) * Math.PI * 2
+    return new THREE.SphereGeometry(0.052, 6, 5).scale(1, 0.45, 1.25).rotateY(-angle).translate(Math.sin(angle) * 0.07, 0.4, Math.cos(angle) * 0.07)
+  })
+  return tint(mergeGeometries(petals), '#ffffff', 0.1)
+}
+
+export function createStem() {
+  const stem = tint(new THREE.CylinderGeometry(0.011, 0.016, 0.4, 5).translate(0, 0.2, 0), '#4f7f2f', 0.3)
+  const leaf = (side, height) =>
+    tint(new THREE.ConeGeometry(0.035, 0.2, 4).scale(1, 1, 0.3).rotateZ(side * 1.0).translate(side * 0.07, height, 0), '#5f9a3a', 0.2)
+  return mergeGeometries([stem, leaf(1, 0.1), leaf(-1, 0.17)])
+}
+
+// The yellow heart that sits in the middle of every flower.
+export function createFlowerHeart() {
+  return tint(new THREE.SphereGeometry(0.04, 7, 5).translate(0, 0.42, 0), '#f6c936', 0.1)
 }

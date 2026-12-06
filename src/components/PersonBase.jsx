@@ -7,6 +7,8 @@ import { createWalker, stepWalker } from './walker'
 import { orderFor } from './places'
 import { gaitFor } from './gait'
 import { talk } from './talk'
+import { timeStore } from './timeStore'
+import { darknessAt } from './timeOfDay'
 import { useCharacterModel } from './useCharacterModel'
 import { useCharacter } from './CharacterContext'
 import SpeechBubble from './SpeechBubble'
@@ -98,7 +100,7 @@ export default function PersonBase({ character, path, encountersRef }) {
       // Round the fire one speaks at a time.
       if (chatRef.current <= 0 && !talk.busy()) {
         chatRef.current = between(speech.campChat)
-        react('chat')
+        react(darknessAt(timeStore.hour) > 0.6 ? 'night' : 'chat')
       }
     }
 

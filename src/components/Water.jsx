@@ -5,11 +5,12 @@ import landscape from '../data/landscape.json'
 import pond from '../data/pond.json'
 import { waveShader } from './waves'
 import { waterClock } from './waterClock'
+import { waterSky } from './atmosphere'
 
 const { lake } = landscape
 const { surface, rings } = pond
 const deep = { value: new THREE.Color(surface.deep) }
-const sky = { value: new THREE.Color(surface.sky) }
+const sky = waterSky
 const number = (value) => value.toFixed(3)
 
 // Rings spreading from where a fish or an insect touched the surface.

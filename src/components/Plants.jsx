@@ -3,10 +3,10 @@ import * as THREE from 'three'
 import landscape from '../data/landscape.json'
 import { treePositions } from './worldData'
 import { getTerrainHeight } from './terrainHeight'
-import { scatter } from './scatter'
+import { scatter, flowerPatches, FLOWERS_PER_PATCH } from './scatter'
 import { seededRandom } from './noise'
 import { quality } from './quality'
-import { createSpruce, createBirch, createBush, createRock, createFlower } from './plantShapes'
+import { createSpruce, createBirch, createBush, createRock, createFlower, createStem, createFlowerHeart } from './plantShapes'
 
 const { trees, rocks, bushes, flowers, trail, seed } = landscape
 
@@ -74,15 +74,14 @@ function plantTrees() {
 function plantLow() {
   const rockSpots = scatter({ count: rocks.count, radius: rocks.radius, seed: seed + 4, clearOfTrails: trail.width + 0.8 })
   const bushSpots = scatter({ count: bushes.count, radius: bushes.radius, seed: seed + 5, clearOfTrails: trail.width + 1 })
-  const flowerCount = Math.round(flowers.count * quality.flowerShare)
-  const patches = scatter({ count: Math.ceil(flowerCount / 14), radius: flowers.radius, seed: seed + 6, clearOfTrails: 2 })
+  const patches = flowerPatches(quality.flowerShare)
   const rand = seededRandom(seed + 8)
 
   return {
     rocks: rockSpots.map((s) => ({ ...s, y: s.y - 0.08, scale: 0.15 + s.size ** 3 * 0.9, color: rocks.color })),
     bushes: bushSpots.map((s) => ({ ...s, y: s.y - 0.08, scale: 0.4 + s.size * 0.7, color: choose(bushes.colors, s.pick) })),
     flowers: patches.flatMap((patch) =>
-      Array.from({ length: 14 }, () => {
+      Array.from({ length: FLOWERS_PER_PATCH }, () => {
         const x = patch.x + (rand() - 0.5) * 3
         const z = patch.z + (rand() - 0.5) * 3
         return { x, z, y: getTerrainHeight(x, z), turn: rand() * 6, scale: 0.7 + rand() * 0.7, color: choose(flowers.colors, patch.pick) }
@@ -99,6 +98,8 @@ export default function Plants() {
       bush: createBush(seed + 10),
       rock: createRock(),
       flower: createFlower(),
+      stem: createStem(),
+      heart: createFlowerHeart(),
     }),
     []
   )
@@ -119,6 +120,8 @@ export default function Plants() {
       <Copies geometry={shapes.rock} items={low.rocks} />
       <Copies geometry={shapes.bush} items={low.bushes} />
       <Copies geometry={shapes.flower} items={low.flowers} shadows={false} />
+      <Copies geometry={shapes.stem} items={low.flowers.map((flower) => ({ ...flower, color: '#ffffff' }))} shadows={false} />
+      <Copies geometry={shapes.heart} items={low.flowers.map((flower) => ({ ...flower, color: '#ffffff' }))} shadows={false} />
     </group>
   )
 }

@@ -16,10 +16,19 @@ export function createHearth(radius) {
     return tint(new THREE.IcosahedronGeometry(0.13 + (i % 3) * 0.025, 0).scale(1, 0.7, 1), '#8b877f', 0.35)
       .translate(Math.sin(angle) * radius, 0.06, Math.cos(angle) * radius)
   })
+  // Sticks leaning in like a tipi: the tops meet over the middle, the feet rest on the ground outside.
   const wood = Array.from({ length: 5 }, (_, i) =>
-    rod(0.065, 0.75, '#3f2a1c').rotateZ(0.55).translate(0.2, 0.2, 0).rotateY((i / 5) * Math.PI * 2)
+    rod(0.065, 0.75, '#3f2a1c').rotateZ(-0.55).translate(0.2, 0.2, 0).rotateY((i / 5) * Math.PI * 2)
   )
   return mergeGeometries([...stones, ...wood])
+}
+
+// A round bed for the dog: a woven rim round a soft blue cushion.
+export function createDogBed() {
+  const rim = tint(new THREE.TorusGeometry(0.62, 0.11, 8, 22).rotateX(Math.PI / 2).translate(0, 0.11, 0), '#a97b50', 0.3)
+  const base = tint(new THREE.CylinderGeometry(0.62, 0.62, 0.08, 22).translate(0, 0.04, 0), '#7a5638', 0.2)
+  const cushion = tint(new THREE.CylinderGeometry(0.5, 0.52, 0.11, 22).translate(0, 0.1, 0), '#3f5f95', 0.15)
+  return mergeGeometries([rim, base, cushion])
 }
 
 // A ridge tent: two sloping sides, a closed back and an open flap.

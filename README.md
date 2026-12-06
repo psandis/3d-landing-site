@@ -14,14 +14,15 @@ An interactive 3D landscape built with React and Three.js. Five animated charact
 - **Lighter on Phones** - Small screens get less grass and smaller shadow maps
 - **Five Characters** - Rigged 3D people with their own looks, pace and routes, blending between standing, walking and running so that the feet match the ground
 - **Gestures and Talk** - They wave or clap and speak in bubbles when they arrive, meet on the way or are clicked
-- **Camp by the Lake** - One button calls everyone to a tent and campfire, where they sit on logs and chat
+- **Camp by the Lake** - One button calls everyone to a tent and campfire, where they sit on logs and chat; the dog has a bed of its own
+- **Day and Night** - A clock drives the sun, moon, stars, sky and fog through a whole day in six minutes. When evening falls everyone gathers at the fire, which lights their faces; in the morning they set off again. The time panel pauses, speeds up or jumps to any hour
 - **A Dog and Rabbits** - A dog runs at the jogger's heel and rests beside the camp; rabbits hop about and bolt when anyone comes close
 - **Sound** - Birds, lapping water, a crackling fire, barking and spoken lines, all made in the browser and off until switched on
 - **Line-up Command** - One button calls all five to a clearing, where they stand side by side facing the camera until told to carry on
 - **GPS Tracker HUD** - Draggable panel showing character bios, live GPS coordinates (LAT/LNG/ALT), raw world coordinates (X/Y/Z), animated heartbeat pulse, and live tracking status
 - **POV Camera Mode** - First-person view through any character's eyes with smooth following and look-ahead direction
 - **Tree & Character Avoidance** - Steering behavior with exponential force falloff, hard collision prevention, and stuck detection with automatic waypoint skipping
-- **Atmospheric Sky** - A sky with a sun and drifting clouds, drawn by its own shader, with haze that matches the horizon
+- **Atmospheric Sky** - A sky with a sun, a moon, twinkling stars and drifting clouds, drawn by its own shader, with haze that matches the horizon
 - **Cinematic Opening** - The world turns behind the title while it loads; entering breaks out of the clouds into a flight over the forest, lake and camp, which can be skipped
 - **Dock** - All commands in one bar at the bottom, on desktop and phone alike
 
@@ -63,7 +64,13 @@ src/
     ├── pondShapes.js          # Their geometry
     ├── waves.js               # Wave shape shared with the shaders
     ├── waterClock.js          # Shared time for the water
-    ├── SkyDome.jsx            # Sky, sun and clouds
+    ├── SkyDome.jsx            # Sky, sun, moon, stars and clouds
+    ├── Lighting.jsx           # Sun, moon, fog and sky colours by the clock
+    ├── timeOfDay.js           # Sun and moon paths, light by the hour
+    ├── timeStore.js           # The clock itself
+    ├── TimeKeeper.jsx         # Lets the day pass
+    ├── Clock.jsx, TimePanel.jsx # Clock display and its controls
+    ├── atmosphere.js          # Sky and water colours shared with the shaders
     ├── scatter.js             # Where things grow, and trail distance
     ├── noise.js               # Repeatable random numbers and noise
     ├── quality.js             # Detail level for the device
@@ -108,6 +115,7 @@ src/data/
 ├── camp.json                  # Camp place, seats, fire, tent and camera
 ├── speech.json                # Everything that is said, and by which voice
 ├── audio.json                 # Volumes and accepted voices
+├── time.json                  # Day length, evening hours, sun and moon, light keys
 ├── intro.json                 # Welcome texts, flight path and titles
 ├── dock.json                  # Button labels and icons
 ├── walking.json               # Acceleration, turning and detour settings
@@ -117,6 +125,7 @@ src/data/
 tests/
 ├── formation.test.js          # Simulates the line-up on the real map
 ├── intro.test.js              # The flight clears ground and trees
+├── time.test.js               # Sun, moon, clock and evening gathering
 ├── landscape.test.js          # Lake, trails and planting rules
 ├── life.test.js               # Camp, dog, rabbits, meetings, voices
 ├── models.test.js             # Shipped models and gait blending
@@ -191,6 +200,7 @@ When activated, the camera positions at eye height (2.3 units) slightly behind t
 - **Scroll** - Zoom in/out
 - **Click character** - Select for tracking
 - **Dock → Line up / Camp** - Call everyone into a line or to the campfire; **Carry on** sends them walking again
+- **Dock → Time** - Pause the day, change its speed or pick an hour
 - **Dock → Sound** - Switch sound on or off
 - **Click the dog** - It barks
 - **Tracker → POV CAM** - Enter first-person view
