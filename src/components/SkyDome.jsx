@@ -1,3 +1,5 @@
+import { useRef } from 'react'
+import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { atmosphere } from './atmosphere'
 
@@ -67,8 +69,7 @@ const fragmentShader = `
     float seas = noise(face * 55.0 + 4.0) * 0.55 + noise(face * 120.0) * 0.25;
     vec3 surface = mix(vec3(0.96, 0.97, 1.0), moonColor * 0.78, seas * 0.75);
     float halo = (pow(towardMoon, 55.0) * 0.5 + pow(towardMoon, 9.0) * 0.1) * stars;
-    color += moonColor * halo * moonUp * horizonFade;
-    color = mix(color, surface * 1.35, disc * moonUp * horizonFade * clamp(dark * 1.4, 0.0, 1.0));
+    float moonShows = moonUp * horizonFade;
 
     vec2 plane = d.xz / (d.y + 0.18) * 1.35 + vec2(time * speed * 3.0, time * speed);
     float body = layers(plane);
@@ -78,16 +79,37 @@ const fragmentShader = `
     tone += moonColor * pow(towardMoon, 14.0) * 0.35 * dark;
     color = mix(color, tone, amount * 0.92);
 
+    // The moon is low, where the cloud layer is thickest, so it shines through the clouds: they
+    // dim it but do not hide it.
+    float thin = 1.0 - 0.55 * amount;
+    color += moonColor * halo * moonShows * thin;
+    color = mix(color, surface * 1.35, disc * moonShows * clamp(dark * 1.4, 0.0, 1.0) * thin);
+
     gl_FragColor = vec4(color, 1.0);
     #include <colorspace_fragment>
   }
 `
 
 export default function SkyDome() {
+  const material = useRef()
+
+  // The material may hold its own copies of the numbers, so every frame the sky is told the
+  // current values rather than trusting that it shares them.
+  useFrame(() => {
+    const own = material.current?.uniforms
+    if (!own) return
+    for (const [name, shared] of Object.entries(atmosphere)) {
+      if (!own[name]) continue
+      if (typeof shared.value === 'number') own[name].value = shared.value
+      else own[name].value.copy(shared.value)
+    }
+  })
+
   return (
     <mesh renderOrder={-1} frustumCulled={false}>
       <sphereGeometry args={[1, 32, 16]} />
       <shaderMaterial
+        ref={material}
         uniforms={atmosphere}
         vertexShader={vertexShader}
         fragmentShader={fragmentShader}

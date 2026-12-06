@@ -38,18 +38,30 @@ export function darknessAt(hour) {
   return from.dark + (to.dark - from.dark) * t
 }
 
+// A turn of 2 pi: from 0 at sunrise to pi at sunset, and on to 2 pi again at the next sunrise.
 function rawSun(hour) {
   const { rise, set } = time.sun
-  const h = wrap(hour)
   const dayLength = set - rise
-  const angle = h >= rise && h <= set
-    ? (Math.PI * (h - rise)) / dayLength
-    : Math.PI + (Math.PI * (((h - set) % 24) + 24) % 24) / (24 - dayLength)
+  const sinceRise = (wrap(hour) - rise + 24) % 24
+  const angle = sinceRise <= dayLength
+    ? (Math.PI * sinceRise) / dayLength
+    : Math.PI + (Math.PI * (sinceRise - dayLength)) / (24 - dayLength)
   return new THREE.Vector3(Math.cos(angle), Math.sin(angle), time.tilt).normalize()
 }
 
+// The moon keeps to the side of the sky opposite the sun. It stays low and sweeps only a little
+// sideways, so that it is in view of the camp camera all night.
+// It also climbs quickly after moonrise and stays high until just before it sets, as a stylised moon
+// should, so that it clears the hills of the horizon.
+const highest = 1 / Math.sqrt(1 + time.tilt * time.tilt)
+function rawMoon(hour) {
+  const sun = rawSun(hour)
+  const climb = Math.tanh(time.moon.climb * (sun.y / highest)) / Math.tanh(time.moon.climb)
+  return new THREE.Vector3(-sun.x * time.moon.sweep, -climb * highest * time.moon.flatten, -sun.z).normalize()
+}
+
 // The whole path is turned so that at midnight the moon stands right over what the camp camera looks at.
-const midnightMoon = rawSun(0).negate()
+const midnightMoon = rawMoon(0)
 const lookAtCamp = (camp.headingDegrees * Math.PI) / 180 + Math.PI
 const turn = Math.atan2(Math.sin(lookAtCamp), Math.cos(lookAtCamp)) - Math.atan2(midnightMoon.x, midnightMoon.z)
 
@@ -58,10 +70,8 @@ export function sunDirection(hour) {
   return rawSun(hour).applyAxisAngle(AXIS, turn)
 }
 
-// The moon keeps to the side of the sky opposite the sun, but low, so that it stays in view.
 export function moonDirection(hour) {
-  const sun = sunDirection(hour)
-  return new THREE.Vector3(-sun.x, -sun.y * time.moon.flatten, -sun.z).normalize()
+  return rawMoon(hour).applyAxisAngle(AXIS, turn)
 }
 
 export function isEvening(hour) {

@@ -12,6 +12,41 @@ beforeEach(() => timeStore.set(time.startHour))
 const apart = (a, b) => Math.hypot(a.r - b.r, a.g - b.g, a.b - b.b)
 
 describe('sun and moon', () => {
+  it('keep the moon in view of the camp camera for as long as it is up', () => {
+    const heading = (camp.headingDegrees * Math.PI) / 180
+    const looking = { x: -Math.sin(heading), z: -Math.cos(heading) }
+    let seen = 0
+    for (let hour = 0; hour < 24; hour += 0.25) {
+      const moon = moonDirection(hour)
+      const elevation = (Math.asin(moon.y) * 180) / Math.PI
+      if (elevation < 3) continue
+      seen++
+      const across = Math.hypot(moon.x, moon.z)
+      const alignment = Math.max(-1, Math.min(1, (moon.x * looking.x + moon.z * looking.z) / across))
+      const off = (Math.acos(alignment) * 180) / Math.PI
+      expect(off, `moon at ${hour}`).toBeLessThan(30)
+      // The camp camera looks slightly down, so the top of its view is about 16 degrees up, and the
+      // clock covers the top edge; the hills reach about 8 degrees.
+      expect(elevation, `moon at ${hour}`).toBeLessThan(13)
+      // Between nine in the evening and three in the morning it stands clear of the hills.
+      if (hour >= 21 || hour <= 3) expect(elevation, `moon at ${hour}`).toBeGreaterThan(9)
+    }
+    expect(seen).toBeGreaterThan(30)
+  })
+
+  it('move without a jump at any hour, round the clock and through sunrise and sunset', () => {
+    let sun = sunDirection(0)
+    let moon = moonDirection(0)
+    for (let hour = 0.01; hour <= 24.001; hour += 0.01) {
+      const nextSun = sunDirection(hour)
+      const nextMoon = moonDirection(hour)
+      expect(nextSun.distanceTo(sun), `sun at ${hour.toFixed(2)}`).toBeLessThan(0.05)
+      expect(nextMoon.distanceTo(moon), `moon at ${hour.toFixed(2)}`).toBeLessThan(0.05)
+      sun = nextSun
+      moon = nextMoon
+    }
+  })
+
   it('has the sun up by day and down by night, with the moon up only when the sun is down', () => {
     expect(sunDirection((time.sun.rise + time.sun.set) / 2).y).toBeGreaterThan(0.5)
     expect(sunDirection(0).y).toBeLessThan(-0.5)
@@ -21,7 +56,8 @@ describe('sun and moon', () => {
       const sun = sunDirection(hour)
       const moon = moonDirection(hour)
       expect(Math.sign(moon.y)).toBe(-Math.sign(sun.y))
-      expect(moon.clone().setY(0).normalize().dot(sun.clone().setY(0).normalize())).toBeCloseTo(-1)
+      // The moon sweeps less sideways than the sun, so it is on the opposite side, not exactly opposite.
+      expect(moon.clone().setY(0).normalize().dot(sun.clone().setY(0).normalize())).toBeLessThan(-0.9)
     }
   })
 
